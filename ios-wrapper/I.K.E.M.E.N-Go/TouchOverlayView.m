@@ -172,29 +172,32 @@ static SDL_Joystick *virtualJoystick;
     // Cabinet: the default on a fold-open phone (either way up); it can be forced on any upright screen
     BOOL cabinet = FORIsFoldShape(screen) ? (FORFoldMode != 0) : (FORFoldMode == 1 && !landscape);
     CGFloat deckTop = 0.0;
+    BOOL overPicture = NO;
 
     if (cabinet) {
-        // The picture on top, as large as it can be, and the stick and buttons underneath, like a small arcade
-        // cabinet. Held tall, the screen splits in half at the hinge (the picture is already as wide as the screen)
-        // and nothing sits on the fold. Held wide, the control deck is kept to the height it needs and the picture
-        // gets everything above it. The panel covers the whole screen and leaves the picture's rectangle clear.
+        // The picture always runs from one edge of the screen to the other. Held tall, it fills the width of the top
+        // half and the stick and buttons take the bottom half, like a small arcade cabinet; nothing sits on the
+        // hinge. Held wide, a full-width picture is most of the screen's height, so it sits at the top and the
+        // stick and buttons are drawn see-through over its lower part, with MENU and START in the strip below
+        // it. The panel covers the whole screen and leaves the picture's rectangle clear.
         CGFloat W = screen.width, H = screen.height, half = floor(H * 0.5);
         BOOL heldTall = H > W;
         CGFloat gap = heldTall ? FORFoldGap : 8.0;
         CGFloat areaTop = MAX(safe.top, 6.0);
-        CGFloat deckMin = FORClamp(H * 0.38, 220.0, 300.0) + MAX(safe.bottom, 0.0);
-        CGFloat areaH = MAX(heldTall ? (half - gap - areaTop) : (H - areaTop - gap - deckMin), 60.0);
+        CGFloat areaH = MAX(heldTall ? (half - gap - areaTop) : (H - areaTop), 60.0);
         CGFloat left = MAX(safe.left, 0.0), right = MAX(safe.right, 0.0);
         CGFloat gw = floor(W - left - right), gh = floor(gw * 9.0 / 16.0);
         if (gh > areaH) { gh = floor(areaH); gw = floor(gh * 16.0 / 9.0); }
-        game = CGRectMake(floor(left + (W - left - right - gw) / 2.0), floor(areaTop + (areaH - gh) / 2.0), gw, gh);
+        game = CGRectMake(floor(left + (W - left - right - gw) / 2.0),
+                          heldTall ? floor(areaTop + (areaH - gh) / 2.0) : areaTop, gw, gh);
         char rect[64];
         snprintf(rect, sizeof(rect), "%d,%d,%d,%d", (int)lround(game.origin.x * scale), (int)lround(game.origin.y * scale),
                  (int)lround(game.size.width * scale), (int)lround(game.size.height * scale));
         SDL_SetHint("FOR_VIEW_TOP", "");
         SDL_SetHint("FOR_VIEW_RECT", rect);
         inWindow = CGRectMake(0, 0, W, H);
-        deckTop = heldTall ? (half + gap) : (CGRectGetMaxY(game) + gap);
+        overPicture = !heldTall;
+        deckTop = heldTall ? (half + gap) : (H - MAX(safe.bottom, 0.0) - FORClamp(H * 0.42, 230.0, 300.0));
     } else if (landscape) {
         // Landscape: the picture in the middle, the stick on the left, the buttons on the right, MENU and START
         // under the picture. Full screen: the picture as tall as the screen, see-through controls on top.
@@ -246,8 +249,10 @@ static SDL_Joystick *virtualJoystick;
     CGRect gameInPanel = CGRectOffset(game, -inWindow.origin.x, -inWindow.origin.y);
     BOOL sides = landscape && !cabinet;
     BOOL changed = !CGRectEqualToRect(p.frame, frame) || p.landscape != sides || p.fullScreen != (sides && full) ||
-                   p.cabinet != cabinet || p.deckTop != deckTop || !CGRectEqualToRect(p.gameRect, gameInPanel);
+                   p.cabinet != cabinet || p.deckTop != deckTop || p.overPicture != overPicture ||
+                   !CGRectEqualToRect(p.gameRect, gameInPanel);
     p.cabinet = cabinet;
+    p.overPicture = overPicture;
     p.deckTop = deckTop;
     p.landscape = sides;
     p.fullScreen = sides && full;
@@ -755,8 +760,16 @@ typedef struct {
         _buttons[i].kick = (row == 1);
     }
     CGFloat midX = floor((left + stickD + bx0) / 2.0 - pw / 2.0);
-    _menuRect = CGRectMake(midX, cy - ph - 5.0, pw, ph);
-    _startRect = CGRectMake(midX, cy + 5.0, pw, ph);
+    if (self.overPicture) {
+        // side by side in the strip under the picture, between the stick and the buttons
+        CGFloat py = MIN(bottom - ph - 2.0, MAX(CGRectGetMaxY(self.gameRect) + 12.0, cy));
+        CGFloat mid = floor((left + stickD + bx0) / 2.0);
+        _menuRect = CGRectMake(mid - pw - 6.0, py, pw, ph);
+        _startRect = CGRectMake(mid + 6.0, py, pw, ph);
+    } else {
+        _menuRect = CGRectMake(midX, cy - ph - 5.0, pw, ph);
+        _startRect = CGRectMake(midX, cy + 5.0, pw, ph);
+    }
 }
 
 - (void)computeLandscapeLayout:(CGSize)size {
@@ -853,6 +866,9 @@ typedef struct {
             CGContextSetLineWidth(ctx, 6.0);
             CGContextStrokeRect(ctx, CGRectInset(self.gameRect, -3.0, -3.0));
             CGContextRestoreGState(ctx);
+            if (self.cabinet && self.overPicture) {
+                ctlAlpha = FORTouchAlpha;   // the stick and buttons overlap the picture: see-through, as in full screen
+            }
         }
         CGContextBeginTransparencyLayer(ctx, NULL);
         CGContextSetAlpha(ctx, ctlAlpha);

@@ -48,6 +48,7 @@
 // Cabinet (a fold-open phone): the panel covers the whole screen; the picture sits in the top half (gameRect) and
 // the stick, the small MENU / START buttons and the six buttons share the bottom half.
 @property (nonatomic, assign) BOOL cabinet;
+@property (nonatomic, assign) BOOL overPicture;   // cabinet held wide: the controls sit see-through over the picture's lower part
 @property (nonatomic, assign) CGFloat deckTop;   // cabinet: where the control deck starts (panel coordinates)
 @property (nonatomic, assign) CGRect gameRect;
 @property (nonatomic, assign) UIEdgeInsets sideInsets; // safe-area insets (camera cut-out side)
