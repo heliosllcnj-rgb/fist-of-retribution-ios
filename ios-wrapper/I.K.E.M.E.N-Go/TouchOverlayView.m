@@ -171,15 +171,19 @@ static SDL_Joystick *virtualJoystick;
     CGRect game;   // where the picture goes, in window points
     // Cabinet: the default on a fold-open phone (either way up); it can be forced on any upright screen
     BOOL cabinet = FORIsFoldShape(screen) ? (FORFoldMode != 0) : (FORFoldMode == 1 && !landscape);
+    CGFloat deckTop = 0.0;
 
     if (cabinet) {
-        // The screen is split in two: the picture in the top half, the stick and buttons in the bottom half, like
-        // a small arcade cabinet. Held tall, the hinge runs between the two and nothing sits on it. The panel
-        // covers the whole screen and leaves the picture's rectangle clear.
+        // The picture on top, as large as it can be, and the stick and buttons underneath, like a small arcade
+        // cabinet. Held tall, the screen splits in half at the hinge (the picture is already as wide as the screen)
+        // and nothing sits on the fold. Held wide, the control deck is kept to the height it needs and the picture
+        // gets everything above it. The panel covers the whole screen and leaves the picture's rectangle clear.
         CGFloat W = screen.width, H = screen.height, half = floor(H * 0.5);
-        CGFloat gap = (H > W) ? FORFoldGap : 8.0;
+        BOOL heldTall = H > W;
+        CGFloat gap = heldTall ? FORFoldGap : 8.0;
         CGFloat areaTop = MAX(safe.top, 6.0);
-        CGFloat areaH = MAX(half - gap - areaTop, 60.0);
+        CGFloat deckMin = FORClamp(H * 0.38, 220.0, 300.0) + MAX(safe.bottom, 0.0);
+        CGFloat areaH = MAX(heldTall ? (half - gap - areaTop) : (H - areaTop - gap - deckMin), 60.0);
         CGFloat left = MAX(safe.left, 0.0), right = MAX(safe.right, 0.0);
         CGFloat gw = floor(W - left - right), gh = floor(gw * 9.0 / 16.0);
         if (gh > areaH) { gh = floor(areaH); gw = floor(gh * 16.0 / 9.0); }
@@ -190,6 +194,7 @@ static SDL_Joystick *virtualJoystick;
         SDL_SetHint("FOR_VIEW_TOP", "");
         SDL_SetHint("FOR_VIEW_RECT", rect);
         inWindow = CGRectMake(0, 0, W, H);
+        deckTop = heldTall ? (half + gap) : (CGRectGetMaxY(game) + gap);
     } else if (landscape) {
         // Landscape: the picture in the middle, the stick on the left, the buttons on the right, MENU and START
         // under the picture. Full screen: the picture as tall as the screen, see-through controls on top.
@@ -241,8 +246,9 @@ static SDL_Joystick *virtualJoystick;
     CGRect gameInPanel = CGRectOffset(game, -inWindow.origin.x, -inWindow.origin.y);
     BOOL sides = landscape && !cabinet;
     BOOL changed = !CGRectEqualToRect(p.frame, frame) || p.landscape != sides || p.fullScreen != (sides && full) ||
-                   p.cabinet != cabinet || !CGRectEqualToRect(p.gameRect, gameInPanel);
+                   p.cabinet != cabinet || p.deckTop != deckTop || !CGRectEqualToRect(p.gameRect, gameInPanel);
     p.cabinet = cabinet;
+    p.deckTop = deckTop;
     p.landscape = sides;
     p.fullScreen = sides && full;
     p.gameRect = gameInPanel;
@@ -715,13 +721,13 @@ typedef struct {
     _menuRect = CGRectMake(w - 12.0 - pw * 2.0 - 8.0, py, pw, ph);
 }
 
-// Cabinet: the control deck is the bottom half of the screen. Stick on the left, the six buttons on the right,
-// MENU and START small and stacked in between.
+// Cabinet: the control deck is everything below deckTop (the bottom half when held tall). Stick on the left, the
+// six buttons on the right, MENU and START small and stacked in between.
 - (void)computeCabinetLayout:(CGSize)size {
     _viewRect = CGRectZero;
     CGFloat W = size.width, H = size.height;
     UIEdgeInsets si = self.sideInsets;
-    CGFloat top = floor(H * 0.5) + ((H > W) ? FORFoldGap : 8.0);
+    CGFloat top = self.deckTop;
     CGFloat bottom = H - MAX(_bottomInset, 12.0);
     CGFloat deckH = MAX(bottom - top, 80.0);
     CGFloat left = MAX(si.left, 0.0) + 14.0, right = W - MAX(si.right, 0.0) - 12.0;
@@ -729,7 +735,7 @@ typedef struct {
     CGFloat cy = top + deckH * 0.52;
     CGFloat pw = 64.0, ph = 26.0, midGap = 12.0;
 
-    CGFloat stickD = MIN(deckH * 0.62, usableW * 0.30) * FORTouchScale;
+    CGFloat stickD = MIN(deckH * 0.72, usableW * 0.30) * FORTouchScale;
     _stickRadius = stickD / 2.0;
     _stickCenter = CGPointMake(left + _stickRadius, cy);
 
@@ -982,7 +988,7 @@ typedef struct {
         // A finger that lands on the stick side below the top row takes the stick, and keeps it wherever it slides
         BOOL onPill = CGRectContainsPoint(CGRectInset(_startRect, -10, -10), p) || CGRectContainsPoint(CGRectInset(_menuRect, -10, -10), p) ||
                       CGRectContainsPoint(CGRectInset(_viewRect, -10, -10), p);
-        BOOL stickSide = self.cabinet ? (p.y > self.bounds.size.height * 0.5 && p.x < _stickCenter.x + _stickRadius + 6.0 && !onPill)
+        BOOL stickSide = self.cabinet ? (p.y > self.deckTop - 6.0 && p.x < _stickCenter.x + _stickRadius + 6.0 && !onPill)
                        : self.landscape ? (p.x < self.bounds.size.width * 0.40 && !onPill)
                                         : (p.x < self.bounds.size.width * 0.41 && p.y > 56.0);
         if (self.stickTouch == nil && stickSide) {
