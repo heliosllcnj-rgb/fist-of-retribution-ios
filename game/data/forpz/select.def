@@ -4,6 +4,7 @@
 milo, stages/rooftop.def
 andre, stages/clubflow.def
 faye, stages/mpchq.def
+pagliacci, random
 
 [ExtraStages]
 stages/rooftop.def

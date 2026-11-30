@@ -30,7 +30,9 @@ end
 local t_commonFilesOriginal = gameOption('Common')
 -- Phone touch controls (Options > Button Config > Touch Controls on iOS / Android). Saved to save/touch.cfg,
 -- which the app shell's touch overlay reads (ios-wrapper TouchOverlayView.m, android-wrapper ControllerOverlay.java).
-options.touch = {size = 100, seethrough = 55, vibration = 1}
+-- fold: what a fold-open phone (iPhone Duo) does when it is held tall: 2 = auto (arcade cabinet on a fold screen),
+-- 1 = always arcade cabinet (picture on the top half, stick and buttons on the bottom half), 0 = classic.
+options.touch = {size = 100, seethrough = 55, vibration = 1, fold = 2}
 do
 	local f = io.open('save/touch.cfg', 'r')
 	if f then
@@ -43,7 +45,7 @@ end
 function options.f_saveTouch()
 	local f = io.open('save/touch.cfg', 'w')
 	if f then
-		f:write(string.format('size=%d\nseethrough=%d\nvibration=%d\n', options.touch.size, options.touch.seethrough, options.touch.vibration))
+		f:write(string.format('size=%d\nseethrough=%d\nvibration=%d\nfold=%d\n', options.touch.size, options.touch.seethrough, options.touch.vibration, options.touch.fold))
 		f:close()
 	end
 end
@@ -69,6 +71,18 @@ options.f_touchHandlers = {
 			options.touch.vibration = 1 - options.touch.vibration
 			options.f_saveTouch()
 			t.items[item].vardisplay = options.t_vardisplay['touchvibration']()
+		end
+		return true
+	end,
+	touchfold = function(t, item, cursorPosY, moveTxt)
+		local add = getInput(-1, motif.option_info.menu.add.key, motif.option_info.menu.done.key)
+		local sub = not add and getInput(-1, motif.option_info.menu.subtract.key)
+		if add or sub then
+			sndPlay(motif.Snd, motif.option_info.cursor.move.snd[1], motif.option_info.cursor.move.snd[2])
+			-- order shown: AUTO (2), ARCADE CABINET (1), CLASSIC (0)
+			options.touch.fold = (options.touch.fold + (add and 2 or 1)) % 3
+			options.f_saveTouch()
+			t.items[item].vardisplay = options.t_vardisplay['touchfold']()
 		end
 		return true
 	end,
@@ -1576,6 +1590,9 @@ options.t_vardisplay = {
 	['touchvibration'] = function()
 		return options.touch.vibration == 1 and motif.option_info.menu.valuename.on or motif.option_info.menu.valuename.off
 	end,
+	['touchfold'] = function()
+		return ({[0] = 'CLASSIC', [1] = 'ARCADE CABINET', [2] = 'AUTO'})[options.touch.fold] or 'AUTO'
+	end,
 	['difficulty'] = function()
 		-- 3rd Strike GAME CONFIGURATION style: an 8-step gauge, EASY to HARD (arcade default 4), then PROJECT ZERO
 		if forpz_pz == 1 then
@@ -1920,9 +1937,9 @@ function options.f_start()
 	-- (FOR_TEST_OS lets the phone menus be checked on a PC.)
 	local runtimeOS = os.getenv('FOR_TEST_OS') or getRuntimeOS()
 	local mobile = runtimeOS == 'android' or runtimeOS == 'ios'
-	local excluded = {gles32 = true, touch = true}
+	local excluded = {gles32 = true, touch = true, touchfold = true}
 	if runtimeOS == 'android' then
-		excluded = {keyboard = true, gl33 = true}
+		excluded = {keyboard = true, gl33 = true, touchfold = true}   -- the fold layout is the iPhone shell's
 	elseif runtimeOS == 'ios' then
 		excluded = {keyboard = true, gl33 = true, gles32 = true}
 	end

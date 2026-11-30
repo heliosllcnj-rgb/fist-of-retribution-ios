@@ -539,4 +539,1139 @@ return {
 			},
 		},
 	},
+	["Andre Booker"] = {
+		["title"] = "ANDRE",
+		["trials"] = {
+			{
+				["name"] = "Basic cancel",
+				["steps"] = {
+					{
+						["text"] = "Flow Sweep",
+						["cmd"] = "_D^MK",
+						["st"] = {440},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Flowing Current (M)",
+						["cmd"] = "_QDF^MP",
+						["st"] = {1001},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {2, 258, 258},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 36, 36},
+						["wait"] = 0,
+						["st"] = {440},
+					},
+				},
+				["dist"] = 50,
+				["sa"] = 1,
+				["power"] = 0,
+				["note"] = "Cancel the kick into the special as it connects.",
+			},
+			{
+				["name"] = "Jab chain",
+				["steps"] = {
+					{
+						["text"] = "Low Jab",
+						["cmd"] = "_D^LP",
+						["st"] = {400},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Low Jab",
+						["cmd"] = "_D^LP",
+						["st"] = {400},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Flowing Current (L)",
+						["cmd"] = "_QDF^LP",
+						["st"] = {1000},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {2, 18, 18},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 2, 2, 2, 2, 18, 18},
+						["wait"] = 0,
+						["st"] = {400},
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 20, 20},
+						["wait"] = 0,
+						["st"] = {400},
+					},
+				},
+				["dist"] = 44,
+				["sa"] = 1,
+				["power"] = 0,
+				["note"] = "Crouching jabs chain into each other. Cancel the second one.",
+			},
+			{
+				["name"] = "Low into Tempest",
+				["steps"] = {
+					{
+						["text"] = "Shin Check",
+						["cmd"] = "_D^LK",
+						["st"] = {430},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Dancing Tempest (L)",
+						["cmd"] = "_QDF^LK",
+						["st"] = {1400},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {2, 130, 130},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 132, 132},
+						["wait"] = 0,
+						["st"] = {430},
+					},
+				},
+				["dist"] = 44,
+				["sa"] = 1,
+				["power"] = 0,
+				["note"] = "A low kick they must block crouching, cancelled into the kicks.",
+			},
+			{
+				["name"] = "Rising Rhythm cancel",
+				["steps"] = {
+					{
+						["text"] = "Low Jab",
+						["cmd"] = "_D^LP",
+						["st"] = {400},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Rising Rhythm (L)",
+						["cmd"] = "_F_D_DF^LK",
+						["st"] = {1100},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {2, 18, 18},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {4, 2, 6, 134, 134},
+						["wait"] = 0,
+						["st"] = {400},
+					},
+				},
+				["dist"] = 30,
+				["sa"] = 1,
+				["power"] = 0,
+				["note"] = "Up close only: the knee has very little reach.",
+			},
+			{
+				["name"] = "Jump-in starter",
+				["steps"] = {
+					{
+						["text"] = "Flying Heel",
+						["cmd"] = "_AIR^HK",
+						["st"] = {650},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Flow Sweep",
+						["cmd"] = "_D^MK",
+						["st"] = {440},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Flowing Current (M)",
+						["cmd"] = "_QDF^MP",
+						["st"] = {1001},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {5, 5, 5, 5},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "air",
+						["keys"] = {512, 512},
+						["wait"] = 16,
+					},
+					{
+						["when"] = "free",
+						["keys"] = {2, 258, 258},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 36, 36},
+						["wait"] = 0,
+						["st"] = {440},
+					},
+				},
+				["dist"] = 110,
+				["sa"] = 1,
+				["power"] = 0,
+				["note"] = "Hit the jumping kick late, then link the low kick as you land.",
+			},
+			{
+				["name"] = "EX punish",
+				["steps"] = {
+					{
+						["text"] = "Champion's Straight",
+						["cmd"] = "^MP",
+						["st"] = {210},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Flowing Current (EX)",
+						["cmd"] = "_QDF^P^P",
+						["st"] = {1003},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {32, 32},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 52, 52},
+						["wait"] = 0,
+						["st"] = {210},
+					},
+				},
+				["dist"] = 50,
+				["sa"] = 1,
+				["power"] = 1000,
+				["note"] = "Two punches for the EX version. Costs part of the gauge.",
+			},
+			{
+				["name"] = "Full combo",
+				["steps"] = {
+					{
+						["text"] = "Falling Cross",
+						["cmd"] = "_AIR^HP",
+						["st"] = {620},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Flow Sweep",
+						["cmd"] = "_D^MK",
+						["st"] = {440},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Flowing Current (EX)",
+						["cmd"] = "_QDF^P^P",
+						["st"] = {1003},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {5, 5, 5, 5},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "air",
+						["keys"] = {64, 64},
+						["wait"] = 16,
+					},
+					{
+						["when"] = "free",
+						["keys"] = {2, 258, 258},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 52, 52},
+						["wait"] = 0,
+						["st"] = {440},
+					},
+				},
+				["dist"] = 110,
+				["sa"] = 1,
+				["power"] = 1000,
+				["note"] = "Jump-in punch, link the low kick, cancel into EX.",
+			},
+			{
+				["name"] = "Super cancel: Sonic Dominion",
+				["steps"] = {
+					{
+						["text"] = "Flow Sweep",
+						["cmd"] = "_D^MK",
+						["st"] = {440},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "SA I Sonic Dominion",
+						["cmd"] = "_QDF_QDF^P",
+						["st"] = {3100},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {2, 258, 258},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 2, 6, 4, 68, 68},
+						["wait"] = 0,
+						["st"] = {440},
+					},
+				},
+				["dist"] = 50,
+				["sa"] = 1,
+				["power"] = 1000,
+				["note"] = "Cancel the low kick straight into the Super Art as it connects.",
+			},
+			{
+				["name"] = "Super punish: Champion's Symphony",
+				["steps"] = {
+					{
+						["text"] = "Flying Heel",
+						["cmd"] = "_AIR^HK",
+						["st"] = {650},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Flow Sweep",
+						["cmd"] = "_D^MK",
+						["st"] = {440},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "SA II Champion's Symphony",
+						["cmd"] = "_QDF_QDF^K",
+						["st"] = {3200, 3201, 3202, 3203, 3204, 3205, 3206, 3207, 3208, 3209, 3210, 3211, 3212, 3213, 3214, 3215, 3216, 3217, 3218, 3219, 3220, 3221, 3222, 3223, 3224, 3225, 3226, 3227, 3228, 3229},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {5, 5, 5, 5},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "air",
+						["keys"] = {512, 512},
+						["wait"] = 16,
+					},
+					{
+						["when"] = "free",
+						["keys"] = {2, 258, 258},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 2, 6, 4, 516, 516},
+						["wait"] = 0,
+						["st"] = {440},
+					},
+				},
+				["dist"] = 105,
+				["sa"] = 2,
+				["power"] = 1000,
+				["note"] = "Andre's biggest damage: jump-in, low kick, Super Art II.",
+			},
+		},
+	},
+	["Faye Donovan"] = {
+		["title"] = "FAYE",
+		["trials"] = {
+			{
+				["name"] = "Basic cancel",
+				["steps"] = {
+					{
+						["text"] = "Silent Sweep",
+						["cmd"] = "_D^MK",
+						["st"] = {440},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Silent Execution (M)",
+						["cmd"] = "_QDF^MP",
+						["st"] = {1001},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {2, 258, 258},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 36, 36},
+						["wait"] = 0,
+						["st"] = {440},
+					},
+				},
+				["dist"] = 50,
+				["sa"] = 1,
+				["power"] = 0,
+				["note"] = "Cancel the kick into the special as it connects.",
+			},
+			{
+				["name"] = "Jab chain",
+				["steps"] = {
+					{
+						["text"] = "Low Jab",
+						["cmd"] = "_D^LP",
+						["st"] = {400},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Low Jab",
+						["cmd"] = "_D^LP",
+						["st"] = {400},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Silent Execution (L)",
+						["cmd"] = "_QDF^LP",
+						["st"] = {1000},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {2, 18, 18},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 2, 2, 2, 2, 18, 18},
+						["wait"] = 0,
+						["st"] = {400},
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 20, 20},
+						["wait"] = 0,
+						["st"] = {400},
+					},
+				},
+				["dist"] = 44,
+				["sa"] = 1,
+				["power"] = 0,
+				["note"] = "Crouching jabs chain into each other. Cancel the second one.",
+			},
+			{
+				["name"] = "Death's Approach cancel",
+				["steps"] = {
+					{
+						["text"] = "Rising Knifehand",
+						["cmd"] = "_D^MP",
+						["st"] = {410},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Death's Approach (M)",
+						["cmd"] = "_F_D_DF^MK",
+						["st"] = {1101},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {2, 34, 34},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {4, 2, 6, 262, 262},
+						["wait"] = 0,
+						["st"] = {410},
+					},
+				},
+				["dist"] = 28,
+				["sa"] = 1,
+				["power"] = 0,
+				["note"] = "Up close: the knee rises straight up.",
+			},
+			{
+				["name"] = "Jump-in starter",
+				["steps"] = {
+					{
+						["text"] = "Descending Guillotine",
+						["cmd"] = "_AIR^HK",
+						["st"] = {650},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Silent Sweep",
+						["cmd"] = "_D^MK",
+						["st"] = {440},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Silent Execution (M)",
+						["cmd"] = "_QDF^MP",
+						["st"] = {1001},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {5, 5, 5, 5},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "air",
+						["keys"] = {512, 512},
+						["wait"] = 19,
+					},
+					{
+						["when"] = "free",
+						["keys"] = {2, 258, 258},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 36, 36},
+						["wait"] = 0,
+						["st"] = {440},
+					},
+				},
+				["dist"] = 120,
+				["sa"] = 1,
+				["power"] = 0,
+				["note"] = "Hit the jumping kick late, then link the low kick as you land.",
+			},
+			{
+				["name"] = "Pistol into Shade",
+				["steps"] = {
+					{
+						["text"] = "Silent Sweep",
+						["cmd"] = "_D^MK",
+						["st"] = {440},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Pistol",
+						["cmd"] = "_HCB^LP",
+						["st"] = {1700},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Ghost Step",
+						["cmd"] = "^LK",
+						["st"] = {1200},
+						["nohit"] = true,
+					},
+					{
+						["text"] = "Shade Low",
+						["cmd"] = "^LK",
+						["st"] = {1220},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {2, 258, 258},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {4, 6, 2, 10, 8, 24, 24},
+						["wait"] = 0,
+						["st"] = {440},
+					},
+					{
+						["when"] = "state",
+						["keys"] = {128, 128},
+						["wait"] = 14,
+						["st"] = {1700},
+					},
+					{
+						["when"] = "state",
+						["keys"] = {128, 128},
+						["wait"] = 5,
+						["st"] = {1200},
+					},
+				},
+				["dist"] = 60,
+				["sa"] = 1,
+				["power"] = 0,
+				["note"] = "Shot, then a kick into Ghost Step and the low slide.",
+			},
+			{
+				["name"] = "EX punish",
+				["steps"] = {
+					{
+						["text"] = "Desert Rose Straight",
+						["cmd"] = "^MP",
+						["st"] = {210},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Silent Execution (EX)",
+						["cmd"] = "_QDF^P^P",
+						["st"] = {1003},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {32, 32},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 52, 52},
+						["wait"] = 0,
+						["st"] = {210},
+					},
+				},
+				["dist"] = 50,
+				["sa"] = 1,
+				["power"] = 1000,
+				["note"] = "Two punches for the EX version. Costs part of the gauge.",
+			},
+			{
+				["name"] = "Double tap",
+				["steps"] = {
+					{
+						["text"] = "Silent Sweep",
+						["cmd"] = "_D^MK",
+						["st"] = {440},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Pistol (EX)",
+						["cmd"] = "_HCB^P^P",
+						["st"] = {1703},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {2, 258, 258},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {4, 6, 2, 10, 8, 88, 88},
+						["wait"] = 0,
+						["st"] = {440},
+					},
+				},
+				["dist"] = 60,
+				["sa"] = 1,
+				["power"] = 1000,
+				["note"] = "EX pistol: two shots, both must land.",
+			},
+			{
+				["name"] = "Super cancel: Phantom Massacre",
+				["steps"] = {
+					{
+						["text"] = "Silent Sweep",
+						["cmd"] = "_D^MK",
+						["st"] = {440},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "SA I Phantom Massacre",
+						["cmd"] = "_QDF_QDF^P",
+						["st"] = {3100},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {2, 258, 258},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 2, 6, 4, 68, 68},
+						["wait"] = 0,
+						["st"] = {440},
+					},
+				},
+				["dist"] = 50,
+				["sa"] = 1,
+				["power"] = 1000,
+				["note"] = "Cancel the low kick straight into the Super Art as it connects.",
+			},
+			{
+				["name"] = "Super punish: Perfect Assassination",
+				["steps"] = {
+					{
+						["text"] = "Descending Guillotine",
+						["cmd"] = "_AIR^HK",
+						["st"] = {650},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Silent Sweep",
+						["cmd"] = "_D^MK",
+						["st"] = {440},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "SA III The Perfect Assassination",
+						["cmd"] = "_QDF_QDF^K",
+						["st"] = {3300, 3310},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {5, 5, 5, 5},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "air",
+						["keys"] = {512, 512},
+						["wait"] = 19,
+					},
+					{
+						["when"] = "free",
+						["keys"] = {2, 258, 258},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 2, 6, 4, 516, 516},
+						["wait"] = 0,
+						["st"] = {440},
+					},
+				},
+				["dist"] = 150,
+				["sa"] = 3,
+				["power"] = 1000,
+				["note"] = "Faye's biggest damage: jump-in, low kick, Super Art III.",
+			},
+		},
+	},
+	["Pagliacci"] = {
+		["title"] = "PAGLIACCI",
+		["trials"] = {
+			{
+				["name"] = "Basic cancel",
+				["steps"] = {
+					{
+						["text"] = "Jester's Slide",
+						["cmd"] = "_D^MK",
+						["st"] = {440},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Carnival Acrobatics (M)",
+						["cmd"] = "_QDF^MK",
+						["st"] = {1201},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {2, 258, 258},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 260, 260},
+						["wait"] = 0,
+						["st"] = {440},
+					},
+				},
+				["dist"] = 50,
+				["sa"] = 1,
+				["power"] = 0,
+				["note"] = "Cancel the low kick into the cartwheel as it connects.",
+			},
+			{
+				["name"] = "Punchline",
+				["steps"] = {
+					{
+						["text"] = "Punchline",
+						["cmd"] = "^MP",
+						["st"] = {210},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Carnival Acrobatics (L)",
+						["cmd"] = "_QDF^LK",
+						["st"] = {1200},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {32, 32},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 132, 132},
+						["wait"] = 0,
+						["st"] = {210},
+					},
+				},
+				["dist"] = 50,
+				["sa"] = 1,
+				["power"] = 0,
+				["note"] = "The standing punch cancels the same way.",
+			},
+			{
+				["name"] = "Long reach",
+				["steps"] = {
+					{
+						["text"] = "Fool's Reach",
+						["cmd"] = "_D^MP",
+						["st"] = {410},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Carnival Acrobatics (H)",
+						["cmd"] = "_QDF^HK",
+						["st"] = {1202},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {2, 34, 34},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 516, 516},
+						["wait"] = 0,
+						["st"] = {410},
+					},
+				},
+				["dist"] = 50,
+				["sa"] = 1,
+				["power"] = 0,
+				["note"] = "His longest cancelable poke. The heavy cartwheel does the most damage.",
+			},
+			{
+				["name"] = "Jump-in starter",
+				["steps"] = {
+					{
+						["text"] = "Big Top Stomp",
+						["cmd"] = "_AIR^HK",
+						["st"] = {650},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Jester's Slide",
+						["cmd"] = "_D^MK",
+						["st"] = {440},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Carnival Acrobatics (M)",
+						["cmd"] = "_QDF^MK",
+						["st"] = {1201},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {5, 5, 5, 5},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "air",
+						["keys"] = {512, 512},
+						["wait"] = 19,
+					},
+					{
+						["when"] = "free",
+						["keys"] = {2, 258, 258},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 260, 260},
+						["wait"] = 0,
+						["st"] = {440},
+					},
+				},
+				["dist"] = 120,
+				["sa"] = 1,
+				["power"] = 0,
+				["note"] = "Hit the jumping kick late, then link the low kick as you land.",
+			},
+			{
+				["name"] = "Follow-up: spinning kick",
+				["steps"] = {
+					{
+						["text"] = "Jester's Slide",
+						["cmd"] = "_D^MK",
+						["st"] = {440},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Carnival Acrobatics (L)",
+						["cmd"] = "_QDF^LK",
+						["st"] = {1200},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Spinning Kick",
+						["cmd"] = "^K",
+						["st"] = {1221},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {2, 258, 258},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 132, 132},
+						["wait"] = 0,
+						["st"] = {440},
+					},
+					{
+						["when"] = "state",
+						["keys"] = {512, 512},
+						["wait"] = 27,
+						["st"] = {1200},
+					},
+				},
+				["dist"] = 50,
+				["sa"] = 1,
+				["power"] = 0,
+				["note"] = "After the cartwheel lands, press any kick.",
+			},
+			{
+				["name"] = "Follow-up: hop backfist",
+				["steps"] = {
+					{
+						["text"] = "Jester's Slide",
+						["cmd"] = "_D^MK",
+						["st"] = {440},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Carnival Acrobatics (L)",
+						["cmd"] = "_QDF^LK",
+						["st"] = {1200},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Hop Backfist",
+						["cmd"] = "^P",
+						["st"] = {1220},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {2, 258, 258},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 132, 132},
+						["wait"] = 0,
+						["st"] = {440},
+					},
+					{
+						["when"] = "state",
+						["keys"] = {16, 16},
+						["wait"] = 24,
+						["st"] = {1200},
+					},
+				},
+				["dist"] = 50,
+				["sa"] = 1,
+				["power"] = 0,
+				["note"] = "After the cartwheel lands, press any punch instead.",
+			},
+			{
+				["name"] = "EX Acrobatics",
+				["steps"] = {
+					{
+						["text"] = "Jester's Slide",
+						["cmd"] = "_D^MK",
+						["st"] = {440},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Carnival Acrobatics (EX)",
+						["cmd"] = "_QDF^K^K",
+						["st"] = {1203},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "second hit",
+						["cmd"] = "",
+						["st"] = {1203},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {2, 258, 258},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 388, 388},
+						["wait"] = 0,
+						["st"] = {440},
+					},
+				},
+				["dist"] = 60,
+				["sa"] = 1,
+				["power"] = 1000,
+				["note"] = "Two kicks for the EX version: it hits twice. Costs part of the gauge.",
+			},
+			{
+				["name"] = "Super cancel: The Last Laugh",
+				["steps"] = {
+					{
+						["text"] = "Jester's Slide",
+						["cmd"] = "_D^MK",
+						["st"] = {440},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "SA I The Last Laugh",
+						["cmd"] = "_QDF_QDF^P",
+						["st"] = {3100},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {2, 258, 258},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 2, 6, 4, 68, 68},
+						["wait"] = 0,
+						["st"] = {440},
+					},
+				},
+				["dist"] = 50,
+				["sa"] = 1,
+				["power"] = 1000,
+				["note"] = "Cancel the low kick straight into the Super Art as it connects.",
+			},
+			{
+				["name"] = "Special into Super",
+				["steps"] = {
+					{
+						["text"] = "Big Top Stomp",
+						["cmd"] = "_AIR^HK",
+						["st"] = {650},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Jester's Slide",
+						["cmd"] = "_D^MK",
+						["st"] = {440},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Carnival Acrobatics (M)",
+						["cmd"] = "_QDF^MK",
+						["st"] = {1201},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "SA I The Last Laugh",
+						["cmd"] = "_QDF_QDF^P",
+						["st"] = {3100},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {5, 5, 5, 5},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "air",
+						["keys"] = {512, 512},
+						["wait"] = 19,
+					},
+					{
+						["when"] = "free",
+						["keys"] = {2, 258, 258},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 260, 260},
+						["wait"] = 0,
+						["st"] = {440},
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 2, 6, 4, 68, 68, 4, 4, 68, 68},
+						["wait"] = 0,
+						["st"] = {1201},
+					},
+				},
+				["dist"] = 120,
+				["sa"] = 1,
+				["power"] = 1000,
+				["note"] = "Pagliacci's big one: jump-in, low kick, cartwheel, then cancel it into the Super Art.",
+			},
+		},
+	},
 }

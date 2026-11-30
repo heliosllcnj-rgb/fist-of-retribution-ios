@@ -1,0 +1,32 @@
+<#f0f000>:System:</>
+High / mid parry						_F <#bebebe>(tap)</>
+Low / mid parry						_D <#bebebe>(tap)</>
+Air parry							_AIR_F <#bebebe>(tap)</>
+Dash / Back dash						_F_F / _B_B
+Throw / Throw escape					^X_+^A
+Back throw						_B_+^X_+^A
+Universal Overhead					^Y_+^B
+Taunt								^Z_+^C
+
+<#f0f000>:Special Moves:</>
+Grand Gesture_EX							_QDF^P
+
+<#f0f000>:Normals:</>
+Curtain Tap						^X
+Punchline						^Y
+Grand Gesture						^Z
+Toe Trick						^A
+Marionette Kick						^B
+Carnival Wheel						^C
+Sneaky Tap						_D^X
+Fool's Reach						_D^Y
+Standing Ovation						_D^Z
+Trip Trick						_D^A
+Jester's Slide						_D^B
+Merry-Go-Round						_D^C
+Air Tap						_AIR^X
+Pie Toss						_AIR^Y
+Falling Fool						_AIR^Z
+Puppet Kick						_AIR^A
+Flying Fool						_AIR^B
+Big Top Stomp						_AIR^C

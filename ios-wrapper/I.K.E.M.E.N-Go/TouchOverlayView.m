@@ -33,9 +33,22 @@ static CGFloat FORClamp(CGFloat v, CGFloat lo, CGFloat hi) {
 
 // Touch settings chosen in the game's own menu (Options > Button Config > Touch Controls), written by
 // external/script/options.lua to save/touch.cfg in the game folder (the engine's working directory):
-// size (percent), seethrough (percent, full screen), vibration (0 / 1). Checked once a second.
+// size (percent), seethrough (percent, full screen), vibration (0 / 1), fold (2 auto / 1 arcade cabinet / 0 classic).
+// Checked once a second.
 static CGFloat FORTouchScale = 1.0, FORTouchAlpha = 0.55;
 static BOOL FORTouchVibrate = YES, FORTouchLoaded = NO;
+static NSInteger FORFoldMode = 2;
+
+// The strip either side of the hinge of a fold-open phone that is kept clear: nothing is drawn or pressed there.
+// (The system's own reserved strip for the fold is 40 pt across, centred on the hinge.)
+static const CGFloat FORFoldGap = 22.0;
+
+// A tall window that is nearly square and wide is the inner screen of a fold-open phone held with the hinge
+// running across it (iPhone Duo: 626 x 890 pt), or a tablet held upright. No ordinary iPhone has this shape, so
+// it is recognised from the window itself, as Apple asks, and not from the device's name.
+static BOOL FORIsFoldShape(CGSize window) {
+    return window.width >= 520.0 && window.height > window.width * 1.15 && window.height < window.width * 1.6;
+}
 static NSDate *FORTouchStamp = nil;
 
 static BOOL FORLoadTouchSettings(void) {
@@ -49,6 +62,7 @@ static BOOL FORLoadTouchSettings(void) {
     FORTouchStamp = stamp;
     CGFloat scale = 1.0, alpha = 0.55;
     BOOL vib = YES;
+    NSInteger fold = 2;
     NSString *text = stamp ? [NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:nil] : nil;
     for (NSString *line in [text ?: @"" componentsSeparatedByCharactersInSet:[NSCharacterSet newlineCharacterSet]]) {
         NSArray<NSString *> *kv = [line componentsSeparatedByString:@"="];
@@ -63,9 +77,12 @@ static BOOL FORLoadTouchSettings(void) {
             alpha = FORClamp(v / 100.0, 0.2, 1.0);
         } else if ([k isEqualToString:@"vibration"]) {
             vib = (v != 0);
+        } else if ([k isEqualToString:@"fold"]) {
+            fold = (v == 0 || v == 1) ? v : 2;
         }
     }
-    BOOL changed = scale != FORTouchScale || alpha != FORTouchAlpha || vib != FORTouchVibrate;
+    BOOL changed = scale != FORTouchScale || alpha != FORTouchAlpha || vib != FORTouchVibrate || fold != FORFoldMode;
+    FORFoldMode = fold;
     FORTouchScale = scale;
     FORTouchAlpha = alpha;
     FORTouchVibrate = vib;
@@ -176,6 +193,24 @@ static SDL_Joystick *virtualJoystick;
                  (int)lround(game.size.width * scale), (int)lround(game.size.height * scale));
         SDL_SetHint("FOR_VIEW_TOP", "");
         SDL_SetHint("FOR_VIEW_RECT", rect);
+    } else if (FORFoldMode == 1 || (FORFoldMode == 2 && FORIsFoldShape(screen))) {
+        // Arcade cabinet (the default on a fold-open phone such as iPhone Duo, held like a small laptop): the
+        // picture fills the top half of the screen, above the hinge, and the stick and buttons take the whole
+        // bottom half, below it. Nothing sits on the fold itself.
+        CGFloat W = screen.width, half = floor(screen.height * 0.5);
+        CGFloat areaTop = MAX(safe.top, 0.0);
+        CGFloat areaH = MAX(half - FORFoldGap - areaTop, 60.0);
+        CGFloat left = MAX(safe.left, 0.0), right = MAX(safe.right, 0.0);
+        CGFloat gw = floor(W - left - right), gh = floor(gw * 9.0 / 16.0);
+        if (gh > areaH) { gh = floor(areaH); gw = floor(gh * 16.0 / 9.0); }
+        game = CGRectMake(floor(left + (W - left - right - gw) / 2.0), floor(areaTop + (areaH - gh) / 2.0), gw, gh);
+        char rect[64];
+        snprintf(rect, sizeof(rect), "%d,%d,%d,%d", (int)lround(game.origin.x * scale), (int)lround(game.origin.y * scale),
+                 (int)lround(game.size.width * scale), (int)lround(game.size.height * scale));
+        SDL_SetHint("FOR_VIEW_TOP", "");
+        SDL_SetHint("FOR_VIEW_RECT", rect);
+        CGFloat panelTop = half + FORFoldGap;
+        inWindow = CGRectMake(0, panelTop, W, screen.height - panelTop);
     } else {
         // Portrait: picture on top (below the status bar / camera cut-out), arcade panel underneath
         CGFloat top = safe.top;
@@ -188,10 +223,7 @@ static SDL_Joystick *virtualJoystick;
         SDL_SetHint("FOR_VIEW_RECT", "");
         SDL_SetHint("FOR_VIEW_TOP", px);
         CGFloat panelTop = top + pictureHeight;
-        // A big, squarer screen is a fold-open phone (or a tablet): keep the panel in the lower half, clear of the fold
-        if (screen.width >= 600.0 && panelTop < screen.height * 0.5 + 20.0) {
-            panelTop = screen.height * 0.5 + 20.0;
-        }
+        // (Classic on a fold-open phone: the panel starts straight under the picture and so crosses the fold.)
         game = CGRectMake(0, top, screen.width, pictureHeight);
         inWindow = CGRectMake(0, panelTop, screen.width, screen.height - panelTop);
     }

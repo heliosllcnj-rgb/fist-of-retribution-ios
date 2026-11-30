@@ -79,6 +79,8 @@ local function demoStep(tr)
 			ok = moveContact() > 0 and (a.st == nil or inList(stateNo(), a.st))
 		elseif a.when == 'air' then
 			ok = stateType() == 'A' and stateNo() == 50
+		elseif a.when == 'state' then
+			ok = a.st ~= nil and inList(stateNo(), a.st)
 		elseif a.when == 'fall' then
 			ok = stateType() == 'A' and velY() > 0 and posY() > -(a.h or 50)
 		end
@@ -248,7 +250,7 @@ hook.add("loop", "fortrials", function()
 			T.allDone = all
 			T.banner = all and 170 or 70
 			T.bannerMax, T.bannerHold = T.banner, 0
-			sndPlay(motif.Snd, 200, all and 4 or 3)   -- announcer: "Trial complete" / "All trials complete"
+			if motif ~= nil and motif.Snd ~= nil then sndPlay(motif.Snd, 200, all and 4 or 3) end   -- announcer: "Trial complete" / "All trials complete"
 			if ENV_DEMO then print('TRIALS COMPLETE ' .. ch.title .. ' ' .. T.idx .. ' combo=' .. combo) io.stdout:flush() end
 		end
 		if T.demo then
