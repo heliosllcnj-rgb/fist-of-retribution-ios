@@ -4,12 +4,13 @@
 milo, stages/rooftop.def
 andre, stages/clubflow.def
 faye, stages/mpchq.def
-pagliacci, random
+pagliacci, stages/marsstadium.def
 
 [ExtraStages]
 stages/rooftop.def
 stages/clubflow.def
 stages/mpchq.def
+stages/marsstadium.def
 
 [Options]
  ;Number of fights in Arcade mode
