@@ -45,6 +45,9 @@
 // fullScreen: the picture fills the height and the controls are drawn see-through on top of it.
 @property (nonatomic, assign) BOOL landscape;
 @property (nonatomic, assign) BOOL fullScreen;
+// Cabinet (a fold-open phone): the panel covers the whole screen; the picture sits in the top half (gameRect) and
+// the stick, the small MENU / START buttons and the six buttons share the bottom half.
+@property (nonatomic, assign) BOOL cabinet;
 @property (nonatomic, assign) CGRect gameRect;
 @property (nonatomic, assign) UIEdgeInsets sideInsets; // safe-area insets (camera cut-out side)
 - (void)relayout;

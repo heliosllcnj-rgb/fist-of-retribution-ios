@@ -55,16 +55,49 @@ UIInterfaceOrientationMask IkemenLockedOrientationMask(void) {
 }
 @end
 
+// The inner screen of a fold-open phone (iPhone Duo): a phone screen that is nearly square and wide. The outer
+// screen has much the same shape but is far narrower, so the short side decides. Tablets are left alone.
+BOOL IkemenIsFoldScreen(void) {
+    if ([UIDevice currentDevice].userInterfaceIdiom != UIUserInterfaceIdiomPhone) {
+        return NO;
+    }
+    UIScreen *screen = nil;
+    for (UIScene *s in [UIApplication sharedApplication].connectedScenes) {
+        if ([s isKindOfClass:[UIWindowScene class]]) {
+            screen = ((UIWindowScene *)s).screen;
+            break;
+        }
+    }
+    if (screen == nil) {
+        screen = [UIScreen mainScreen];
+    }
+    CGSize n = screen.nativeBounds.size;
+    CGFloat sc = screen.nativeScale > 0 ? screen.nativeScale : 1.0;
+    CGFloat shortSide = MIN(n.width, n.height) / sc, longSide = MAX(n.width, n.height) / sc;
+    return shortSide >= 520.0 && longSide < shortSide * 1.6;
+}
+
 void IkemenLockOrientationToCurrent(void) {
     if (sLocked) {
         return;
     }
     UIInterfaceOrientation current = UIInterfaceOrientationLandscapeRight;
+    BOOL tall = NO;
     for (UIWindowScene *s in [UIApplication sharedApplication].connectedScenes) {
         if ([s isKindOfClass:[UIWindowScene class]]) {
             current = s.effectiveGeometry.interfaceOrientation;
+            CGSize b = s.coordinateSpace.bounds.size;
+            tall = b.height > b.width;
             break;
         }
+    }
+    // A fold-open phone held tall (hinge across the middle) is the one case that opens upright: the picture
+    // takes the top half of the screen and the stick and buttons the bottom half.
+    if (IkemenIsFoldScreen() && (tall || UIInterfaceOrientationIsPortrait(current))) {
+        sLockedMask = UIInterfaceOrientationMaskPortrait;
+        sLocked = YES;
+        IkemenEnforceLockedOrientation();
+        return;
     }
     // Fist of Retribution: the game always opens in landscape (controls either side of the picture), whichever
     // way the phone is held and whether or not the rotation lock is on. Held on its other side, it opens that way up.

@@ -43,11 +43,12 @@ static NSInteger FORFoldMode = 2;
 // (The system's own reserved strip for the fold is 40 pt across, centred on the hinge.)
 static const CGFloat FORFoldGap = 22.0;
 
-// A tall window that is nearly square and wide is the inner screen of a fold-open phone held with the hinge
-// running across it (iPhone Duo: 626 x 890 pt), or a tablet held upright. No ordinary iPhone has this shape, so
-// it is recognised from the window itself, as Apple asks, and not from the device's name.
+// A window that is nearly square and wide is the inner screen of a fold-open phone (iPhone Duo: 626 x 890 pt,
+// either way up), or a tablet. No ordinary iPhone has this shape, so it is recognised from the window itself,
+// as Apple asks, and not from the device's name.
 static BOOL FORIsFoldShape(CGSize window) {
-    return window.width >= 520.0 && window.height > window.width * 1.15 && window.height < window.width * 1.6;
+    CGFloat shortSide = MIN(window.width, window.height), longSide = MAX(window.width, window.height);
+    return shortSide >= 520.0 && longSide < shortSide * 1.6;
 }
 static NSDate *FORTouchStamp = nil;
 
@@ -168,8 +169,28 @@ static SDL_Joystick *virtualJoystick;
     BOOL full = [[NSUserDefaults standardUserDefaults] boolForKey:@"for_fullscreen"];
     CGRect inWindow;
     CGRect game;   // where the picture goes, in window points
+    // Cabinet: the default on a fold-open phone (either way up); it can be forced on any upright screen
+    BOOL cabinet = FORIsFoldShape(screen) ? (FORFoldMode != 0) : (FORFoldMode == 1 && !landscape);
 
-    if (landscape) {
+    if (cabinet) {
+        // The screen is split in two: the picture in the top half, the stick and buttons in the bottom half, like
+        // a small arcade cabinet. Held tall, the hinge runs between the two and nothing sits on it. The panel
+        // covers the whole screen and leaves the picture's rectangle clear.
+        CGFloat W = screen.width, H = screen.height, half = floor(H * 0.5);
+        CGFloat gap = (H > W) ? FORFoldGap : 8.0;
+        CGFloat areaTop = MAX(safe.top, 6.0);
+        CGFloat areaH = MAX(half - gap - areaTop, 60.0);
+        CGFloat left = MAX(safe.left, 0.0), right = MAX(safe.right, 0.0);
+        CGFloat gw = floor(W - left - right), gh = floor(gw * 9.0 / 16.0);
+        if (gh > areaH) { gh = floor(areaH); gw = floor(gh * 16.0 / 9.0); }
+        game = CGRectMake(floor(left + (W - left - right - gw) / 2.0), floor(areaTop + (areaH - gh) / 2.0), gw, gh);
+        char rect[64];
+        snprintf(rect, sizeof(rect), "%d,%d,%d,%d", (int)lround(game.origin.x * scale), (int)lround(game.origin.y * scale),
+                 (int)lround(game.size.width * scale), (int)lround(game.size.height * scale));
+        SDL_SetHint("FOR_VIEW_TOP", "");
+        SDL_SetHint("FOR_VIEW_RECT", rect);
+        inWindow = CGRectMake(0, 0, W, H);
+    } else if (landscape) {
         // Landscape: the picture in the middle, the stick on the left, the buttons on the right, MENU and START
         // under the picture. Full screen: the picture as tall as the screen, see-through controls on top.
         CGFloat H = screen.height, W = screen.width;
@@ -193,24 +214,6 @@ static SDL_Joystick *virtualJoystick;
                  (int)lround(game.size.width * scale), (int)lround(game.size.height * scale));
         SDL_SetHint("FOR_VIEW_TOP", "");
         SDL_SetHint("FOR_VIEW_RECT", rect);
-    } else if (FORFoldMode == 1 || (FORFoldMode == 2 && FORIsFoldShape(screen))) {
-        // Arcade cabinet (the default on a fold-open phone such as iPhone Duo, held like a small laptop): the
-        // picture fills the top half of the screen, above the hinge, and the stick and buttons take the whole
-        // bottom half, below it. Nothing sits on the fold itself.
-        CGFloat W = screen.width, half = floor(screen.height * 0.5);
-        CGFloat areaTop = MAX(safe.top, 0.0);
-        CGFloat areaH = MAX(half - FORFoldGap - areaTop, 60.0);
-        CGFloat left = MAX(safe.left, 0.0), right = MAX(safe.right, 0.0);
-        CGFloat gw = floor(W - left - right), gh = floor(gw * 9.0 / 16.0);
-        if (gh > areaH) { gh = floor(areaH); gw = floor(gh * 16.0 / 9.0); }
-        game = CGRectMake(floor(left + (W - left - right - gw) / 2.0), floor(areaTop + (areaH - gh) / 2.0), gw, gh);
-        char rect[64];
-        snprintf(rect, sizeof(rect), "%d,%d,%d,%d", (int)lround(game.origin.x * scale), (int)lround(game.origin.y * scale),
-                 (int)lround(game.size.width * scale), (int)lround(game.size.height * scale));
-        SDL_SetHint("FOR_VIEW_TOP", "");
-        SDL_SetHint("FOR_VIEW_RECT", rect);
-        CGFloat panelTop = half + FORFoldGap;
-        inWindow = CGRectMake(0, panelTop, W, screen.height - panelTop);
     } else {
         // Portrait: picture on top (below the status bar / camera cut-out), arcade panel underneath
         CGFloat top = safe.top;
@@ -236,10 +239,12 @@ static SDL_Joystick *virtualJoystick;
     }
     ArcadePanelView *p = self.arcadePanel;
     CGRect gameInPanel = CGRectOffset(game, -inWindow.origin.x, -inWindow.origin.y);
-    BOOL changed = !CGRectEqualToRect(p.frame, frame) || p.landscape != landscape || p.fullScreen != (landscape && full) ||
-                   !CGRectEqualToRect(p.gameRect, gameInPanel);
-    p.landscape = landscape;
-    p.fullScreen = landscape && full;
+    BOOL sides = landscape && !cabinet;
+    BOOL changed = !CGRectEqualToRect(p.frame, frame) || p.landscape != sides || p.fullScreen != (sides && full) ||
+                   p.cabinet != cabinet || !CGRectEqualToRect(p.gameRect, gameInPanel);
+    p.cabinet = cabinet;
+    p.landscape = sides;
+    p.fullScreen = sides && full;
     p.gameRect = gameInPanel;
     p.sideInsets = safe;
     p.bottomInset = safe.bottom;
@@ -637,8 +642,8 @@ typedef struct {
 
 - (void)relayout {
     _laidOutFor = CGSizeZero;
-    self.opaque = !self.landscape;
-    self.backgroundColor = self.landscape ? [UIColor clearColor]
+    self.opaque = !(self.landscape || self.cabinet);
+    self.backgroundColor = (self.landscape || self.cabinet) ? [UIColor clearColor]
                                           : [UIColor colorWithRed:0.09 green:0.08 blue:0.11 alpha:1.0];
     [self setNeedsDisplay];
 }
@@ -671,6 +676,10 @@ typedef struct {
         return;
     }
     _laidOutFor = size;
+    if (self.cabinet) {
+        [self computeCabinetLayout:size];
+        return;
+    }
     if (self.landscape) {
         [self computeLandscapeLayout:size];
         return;
@@ -704,6 +713,44 @@ typedef struct {
     CGFloat pw = 92.0, ph = 36.0, py = (topPad - ph) / 2.0;
     _startRect = CGRectMake(w - 12.0 - pw, py, pw, ph);
     _menuRect = CGRectMake(w - 12.0 - pw * 2.0 - 8.0, py, pw, ph);
+}
+
+// Cabinet: the control deck is the bottom half of the screen. Stick on the left, the six buttons on the right,
+// MENU and START small and stacked in between.
+- (void)computeCabinetLayout:(CGSize)size {
+    _viewRect = CGRectZero;
+    CGFloat W = size.width, H = size.height;
+    UIEdgeInsets si = self.sideInsets;
+    CGFloat top = floor(H * 0.5) + ((H > W) ? FORFoldGap : 8.0);
+    CGFloat bottom = H - MAX(_bottomInset, 12.0);
+    CGFloat deckH = MAX(bottom - top, 80.0);
+    CGFloat left = MAX(si.left, 0.0) + 14.0, right = W - MAX(si.right, 0.0) - 12.0;
+    CGFloat usableW = right - left;
+    CGFloat cy = top + deckH * 0.52;
+    CGFloat pw = 64.0, ph = 26.0, midGap = 12.0;
+
+    CGFloat stickD = MIN(deckH * 0.62, usableW * 0.30) * FORTouchScale;
+    _stickRadius = stickD / 2.0;
+    _stickCenter = CGPointMake(left + _stickRadius, cy);
+
+    CGFloat room = right - (left + stickD + midGap + pw + midGap);      // what is left for the button block
+    CGFloat radius = MIN((room / 3.0) * 0.47, deckH * 0.22) * FORTouchScale;
+    CGFloat colWidth = MIN(room / 3.0, radius * 2.3);
+    CGFloat bx0 = right - colWidth * 3.0;
+    CGFloat rowGap = radius * 1.14;
+    // Top row punches (x y z), bottom row kicks (a b c): the same order as the arcade cabinet
+    NSInteger tags[6] = {4, 5, 6, 1, 2, 3};
+    for (int i = 0; i < 6; i++) {
+        int col = i % 3, row = i / 3;
+        _buttons[i].center = CGPointMake(bx0 + colWidth * (col + 0.5),
+                                         cy + (row == 0 ? -rowGap : rowGap) + (1 - col) * radius * 0.22);
+        _buttons[i].radius = radius;
+        _buttons[i].tag = tags[i];
+        _buttons[i].kick = (row == 1);
+    }
+    CGFloat midX = floor((left + stickD + bx0) / 2.0 - pw / 2.0);
+    _menuRect = CGRectMake(midX, cy - ph - 5.0, pw, ph);
+    _startRect = CGRectMake(midX, cy + 5.0, pw, ph);
 }
 
 - (void)computeLandscapeLayout:(CGSize)size {
@@ -776,7 +823,7 @@ typedef struct {
 
     // Landscape: the panel art around the picture (none at all in full screen), the picture's area left clear
     CGFloat ctlAlpha = 1.0;
-    if (self.landscape) {
+    if (self.landscape || self.cabinet) {
         CGContextClearRect(ctx, self.bounds);
         if (self.fullScreen) {
             ctlAlpha = FORTouchAlpha;
@@ -935,7 +982,8 @@ typedef struct {
         // A finger that lands on the stick side below the top row takes the stick, and keeps it wherever it slides
         BOOL onPill = CGRectContainsPoint(CGRectInset(_startRect, -10, -10), p) || CGRectContainsPoint(CGRectInset(_menuRect, -10, -10), p) ||
                       CGRectContainsPoint(CGRectInset(_viewRect, -10, -10), p);
-        BOOL stickSide = self.landscape ? (p.x < self.bounds.size.width * 0.40 && !onPill)
+        BOOL stickSide = self.cabinet ? (p.y > self.bounds.size.height * 0.5 && p.x < _stickCenter.x + _stickRadius + 6.0 && !onPill)
+                       : self.landscape ? (p.x < self.bounds.size.width * 0.40 && !onPill)
                                         : (p.x < self.bounds.size.width * 0.41 && p.y > 56.0);
         if (self.stickTouch == nil && stickSide) {
             self.stickTouch = t;

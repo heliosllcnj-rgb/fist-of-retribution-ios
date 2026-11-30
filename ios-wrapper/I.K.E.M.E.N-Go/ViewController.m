@@ -82,6 +82,9 @@ static NSString * const RestartFolderPickKey = @"ShouldDisplayRestartFolderPicke
     if (IkemenOrientationIsLocked()) {
         return IkemenLockedOrientationMask();
     }
+    if (IkemenIsFoldScreen()) {
+        return UIInterfaceOrientationMaskAllButUpsideDown;   // fold-open phone: upright (cabinet) or sideways
+    }
     return UIInterfaceOrientationMaskLandscape;
 }
 

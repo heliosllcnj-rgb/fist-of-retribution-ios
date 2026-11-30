@@ -15,6 +15,7 @@ void IkemenAttachMetalLayer(uint32_t sdlWindowID);
 @property (nonatomic, weak) CAMetalLayer *metalLayer;
 @end
 BOOL IkemenOrientationIsLocked(void);
+BOOL IkemenIsFoldScreen(void);
 void IkemenLockOrientationToCurrent(void);
 void IkemenEnforceLockedOrientation(void);
 UIInterfaceOrientationMask IkemenLockedOrientationMask(void);
