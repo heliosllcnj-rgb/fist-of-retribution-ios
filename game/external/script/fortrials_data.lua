@@ -1674,4 +1674,539 @@ return {
 			},
 		},
 	},
+	["Maximus Mars"] = {
+		["title"] = "MARS",
+		["trials"] = {
+			{
+				["name"] = "Basic cancel",
+				["steps"] = {
+					{
+						["text"] = "Decree",
+						["cmd"] = "^MP",
+						["st"] = {210},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Emperor's March (M)",
+						["cmd"] = "_QDF^MK",
+						["st"] = {1201},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {32, 32},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 260, 260},
+						["wait"] = 0,
+						["st"] = {210},
+					},
+				},
+				["dist"] = 50,
+				["sa"] = 1,
+				["power"] = 0,
+				["note"] = "Cancel the standing punch into the March as it connects.",
+			},
+			{
+				["name"] = "Absolute Power",
+				["steps"] = {
+					{
+						["text"] = "Decree",
+						["cmd"] = "^MP",
+						["st"] = {210},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Iron Authority",
+						["cmd"] = "_F^MP",
+						["st"] = {300},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "heavy punch",
+						["cmd"] = "^HP",
+						["st"] = {220},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {32, 32},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {4, 36, 36},
+						["wait"] = 0,
+						["st"] = {210},
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {64, 64},
+						["wait"] = 0,
+						["st"] = {300},
+					},
+				},
+				["dist"] = 44,
+				["sa"] = 1,
+				["power"] = 0,
+				["note"] = "Medium punch, forward medium punch, heavy punch.",
+			},
+			{
+				["name"] = "Low starter",
+				["steps"] = {
+					{
+						["text"] = "crouching medium kick",
+						["cmd"] = "_D^MK",
+						["st"] = {440},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Emperor's March (M)",
+						["cmd"] = "_QDF^MK",
+						["st"] = {1201},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {2, 258, 258},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 260, 260},
+						["wait"] = 0,
+						["st"] = {440},
+					},
+				},
+				["dist"] = 50,
+				["sa"] = 1,
+				["power"] = 0,
+				["note"] = "His low poke cancels the same way.",
+			},
+			{
+				["name"] = "Submission",
+				["steps"] = {
+					{
+						["text"] = "crouching light kick",
+						["cmd"] = "_D^LK",
+						["st"] = {430},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Submission",
+						["cmd"] = "_D^MK",
+						["st"] = {440},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Emperor's March (L)",
+						["cmd"] = "_QDF^LK",
+						["st"] = {1200},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {2, 130, 130},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 258, 258},
+						["wait"] = 0,
+						["st"] = {430},
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 132, 132},
+						["wait"] = 0,
+						["st"] = {440},
+					},
+				},
+				["dist"] = 44,
+				["sa"] = 1,
+				["power"] = 0,
+				["note"] = "Two low kicks in a row, then the March.",
+			},
+			{
+				["name"] = "Royal Punishment",
+				["steps"] = {
+					{
+						["text"] = "light kick",
+						["cmd"] = "^LK",
+						["st"] = {230},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Royal Punishment",
+						["cmd"] = "^MK",
+						["st"] = {240},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "King's Advance",
+						["cmd"] = "_F^MK",
+						["st"] = {320},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {128, 128},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {256, 256},
+						["wait"] = 0,
+						["st"] = {230},
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {4, 260, 260},
+						["wait"] = 0,
+						["st"] = {240},
+					},
+				},
+				["dist"] = 44,
+				["sa"] = 1,
+				["power"] = 0,
+				["note"] = "Three kicks: the last one with the lever forward.",
+			},
+			{
+				["name"] = "Imperial Conquest",
+				["steps"] = {
+					{
+						["text"] = "Decree",
+						["cmd"] = "^MP",
+						["st"] = {210},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Iron Authority",
+						["cmd"] = "_F^MP",
+						["st"] = {300},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "heavy punch",
+						["cmd"] = "^HP",
+						["st"] = {220},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Imperial Conquest",
+						["cmd"] = "_QDF^HK",
+						["st"] = {1202},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {32, 32},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {4, 36, 36},
+						["wait"] = 0,
+						["st"] = {210},
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {64, 64},
+						["wait"] = 0,
+						["st"] = {300},
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 516, 516},
+						["wait"] = 0,
+						["st"] = {220},
+					},
+				},
+				["dist"] = 44,
+				["sa"] = 1,
+				["power"] = 0,
+				["note"] = "Absolute Power, then the March as the heavy punch lands.",
+			},
+			{
+				["name"] = "Gravity Wave cancel",
+				["steps"] = {
+					{
+						["text"] = "Decree",
+						["cmd"] = "^MP",
+						["st"] = {210},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Gravity Wave (M)",
+						["cmd"] = "_QDF^MP",
+						["st"] = {1001},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {32, 32},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 36, 36},
+						["wait"] = 0,
+						["st"] = {210},
+					},
+				},
+				["dist"] = 50,
+				["sa"] = 1,
+				["power"] = 0,
+				["note"] = "Up close the wave comes out fast enough to combo.",
+			},
+			{
+				["name"] = "Gravity Crush cancel",
+				["steps"] = {
+					{
+						["text"] = "Decree",
+						["cmd"] = "^MP",
+						["st"] = {210},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Gravity Crush (M)",
+						["cmd"] = "_F_D_DF^MP",
+						["st"] = {1301},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {32, 32},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {4, 2, 6, 38, 38},
+						["wait"] = 0,
+						["st"] = {210},
+					},
+				},
+				["dist"] = 50,
+				["sa"] = 1,
+				["power"] = 0,
+				["note"] = "The same punch into his anti-air.",
+			},
+			{
+				["name"] = "Jump-in starter",
+				["steps"] = {
+					{
+						["text"] = "jumping heavy kick",
+						["cmd"] = "_AIR^HK",
+						["st"] = {650},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Decree",
+						["cmd"] = "^MP",
+						["st"] = {210},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Emperor's March (M)",
+						["cmd"] = "_QDF^MK",
+						["st"] = {1201},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {5, 5, 5, 5},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "air",
+						["keys"] = {512, 512},
+						["wait"] = 12,
+					},
+					{
+						["when"] = "free",
+						["keys"] = {32, 32},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 260, 260},
+						["wait"] = 0,
+						["st"] = {210},
+					},
+				},
+				["dist"] = 110,
+				["sa"] = 1,
+				["power"] = 0,
+				["note"] = "Hit the jumping kick on the way down, then link the punch as you land.",
+			},
+			{
+				["name"] = "EX punish",
+				["steps"] = {
+					{
+						["text"] = "Decree",
+						["cmd"] = "^MP",
+						["st"] = {210},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Emperor's March (EX)",
+						["cmd"] = "_QDF^K^K",
+						["st"] = {1203},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {32, 32},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 388, 388},
+						["wait"] = 0,
+						["st"] = {210},
+					},
+				},
+				["dist"] = 50,
+				["sa"] = 1,
+				["power"] = 1000,
+				["note"] = "Two kicks for the EX March. Costs part of the gauge.",
+			},
+			{
+				["name"] = "EX Gravity Wave",
+				["steps"] = {
+					{
+						["text"] = "crouching medium kick",
+						["cmd"] = "_D^MK",
+						["st"] = {440},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Gravity Wave (EX)",
+						["cmd"] = "_QDF^P^P",
+						["st"] = {1003},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {2, 258, 258},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 6, 4, 52, 52},
+						["wait"] = 0,
+						["st"] = {440},
+					},
+				},
+				["dist"] = 50,
+				["sa"] = 1,
+				["power"] = 1000,
+				["note"] = "Two punches for the EX wave.",
+			},
+			{
+				["name"] = "Super cancel: Event Horizon",
+				["steps"] = {
+					{
+						["text"] = "crouching medium kick",
+						["cmd"] = "_D^MK",
+						["st"] = {440},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "SA II Event Horizon",
+						["cmd"] = "_QDB_QDB^P",
+						["st"] = {3200},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {2, 258, 258},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 10, 8, 2, 10, 8, 72, 72},
+						["wait"] = 0,
+						["st"] = {440},
+					},
+				},
+				["dist"] = 50,
+				["sa"] = 2,
+				["power"] = 1000,
+				["note"] = "Cancel the low kick straight into Super Art II as it connects.",
+			},
+			{
+				["name"] = "The full sentence",
+				["steps"] = {
+					{
+						["text"] = "crouching light kick",
+						["cmd"] = "_D^LK",
+						["st"] = {430},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "Submission",
+						["cmd"] = "_D^MK",
+						["st"] = {440},
+						["nohit"] = false,
+					},
+					{
+						["text"] = "SA II Event Horizon",
+						["cmd"] = "_QDB_QDB^P",
+						["st"] = {3200},
+						["nohit"] = false,
+					},
+				},
+				["demo"] = {
+					{
+						["when"] = "free",
+						["keys"] = {2, 130, 130},
+						["wait"] = 0,
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 258, 258},
+						["wait"] = 0,
+						["st"] = {430},
+					},
+					{
+						["when"] = "contact",
+						["keys"] = {2, 10, 8, 2, 10, 8, 72, 72},
+						["wait"] = 0,
+						["st"] = {440},
+					},
+				},
+				["dist"] = 44,
+				["sa"] = 2,
+				["power"] = 1000,
+				["note"] = "Mars' big one: Submission into Event Horizon.",
+			},
+		},
+	},
 }

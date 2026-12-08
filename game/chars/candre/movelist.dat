@@ -1,0 +1,38 @@
+<#f0f000>:System:</>
+High / mid parry						_F <#bebebe>(tap)</>
+Low / mid parry						_D <#bebebe>(tap)</>
+Dash / Back dash						_F_F / _B_B
+Throw: throat lift and slam			^X_+^A
+Back throw: Broken Bond				_B_+^X_+^A
+Universal Overhead					^Y_+^B
+Taunt: Feral Screech					^Z_+^C
+
+<#f0f000>:Special Moves:</>
+Fractured Current					_QDF^P
+<#bebebe>LP one blast, MP two, HP three.</>
+Feral Ascension						_F_D_DF^K
+Predator's Drift						_QDB^K
+<#bebebe>Ducks through strikes and projectiles. Throws still catch him.</>
+Feral Screech						_QDB^P
+Broken Symphony						_QDF^K
+Abyssal Wing						_B_DB_D_DF_F^P
+<#bebebe>LP sweep, MP anti-air, HP overhead.</>
+Predator's Pin						_F_DF_D_DB_B^P
+<#bebebe>Command grab: cannot be blocked, misses jumpers.</>
+
+<#f0f000>:Command Moves:</>
+Fractured Rhythm <#bebebe>(two hits)</>			_F^Y
+Skull Breaker <#bebebe>(overhead)</>			_F^Z
+Predator Step						_F^B
+Wing Rejection						_B^Z
+Abyssal Descent						_AIR_D^C
+
+<#f0f000>:Super Art I:</>
+Shattered Symphony <#bebebe>(1000)</>			_QDF_QDF^P
+
+<#f0f000>:Super Art II:</>
+Voice of the Abyss <#bebebe>(1000)</>			_QDB_QDB^P
+
+<#f0f000>:Super Art III:</>
+Fractured Soul <#bebebe>(1000)</>				_QDF_QDF^K
+<#bebebe>A grab: cannot be blocked.</>

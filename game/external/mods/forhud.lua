@@ -125,13 +125,21 @@ hook.add("loop", "forhud", function()
 		if motifState(st) then return end
 	end
 	for pn = 1, 2 do
-		if player(pn) then
+		-- the boss team (three forms of Mars, one on screen): the gauge and the stun bar follow the form that is live
+		local who = pn
+		if pn == 2 and player(2) and map('bz_on') == 1 then
+			local live = 2 + 2 * math.floor(map('bz_live') + 0.5)
+			if player(live) then who = live end
+		end
+		if player(who) then
 			-- hand over the Super Art picked at select
 			local pick = start ~= nil and start.saPick ~= nil and start.saPick[pn] or nil
+			if who ~= pn and pick == nil and map('sa') < 1 then pick = 1 end
 			if pick ~= nil and map('sa') ~= pick then
 				mapSet('sa', pick)
 			end
-			local pz = (forpz_pz == 1 and gameMode() ~= 'training') and 1 or 0
+			-- never in netplay: the two devices may have different settings, and the fight must match on both
+			local pz = (forpz_pz == 1 and gameMode() ~= 'training' and not netPlay()) and 1 or 0
 			if map('pz') ~= pz then
 				mapSet('pz', pz)
 			end

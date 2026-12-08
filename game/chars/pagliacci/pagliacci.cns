@@ -74,9 +74,10 @@ down.friction.threshold = .05
 
 [Quotes]
 victory1 = "It's rude not to laugh at a clown."
-victory2 = "What do you fear most?"
-victory3 = "My laugh is contagious."
+victory2 = "People do say my laugh is contagious."
+victory3 = "Too slow! Hohohohoho!"
 victory4 = "And that, my friend, is the punchline."
+victory5 = "Ladies and gentlemen... Pagliacci!"
 
 ;---------------------------------------------------------------------------
 ; Variable usage
@@ -534,6 +535,138 @@ ignorehitpause = 1
 type = PlaySnd
 trigger1 = !IsHelper && (Time = 1 && (stateno = 100 || stateno = 105))
 value = S4, 0
+
+[State -2, Voice effort 0]
+type = PlaySnd
+trigger1 = !IsHelper && (Time = 1 && movetype = A && Random < 300 && (stateno = 200 || stateno = 230 || stateno = 400 || stateno = 430 || stateno = 600 || stateno = 630))
+value = S10, Random % 3
+channel = 0
+
+[State -2, Voice effort 1]
+type = PlaySnd
+trigger1 = !IsHelper && (Time = 1 && movetype = A && Random < 600 && (stateno = 210 || stateno = 240 || stateno = 410 || stateno = 440 || stateno = 610 || stateno = 640 || stateno = 260))
+value = S11, Random % 3
+channel = 0
+
+[State -2, Voice effort 2]
+type = PlaySnd
+trigger1 = !IsHelper && (Time = 1 && movetype = A && Random < 900 && (stateno = 220 || stateno = 250 || stateno = 420 || stateno = 450 || stateno = 620 || stateno = 650))
+value = S12, Random % 5
+channel = 0
+
+[State -2, Voice Bang Snap]
+type = PlaySnd
+trigger1 = !IsHelper && (Time = 1 && stateno = [1000, 1003])
+value = S20, 0
+channel = 0
+
+[State -2, Voice Contagious Laughter]
+type = PlaySnd
+trigger1 = !IsHelper && (Time = 1 && stateno = [1100, 1103])
+value = S20, 1
+channel = 0
+
+[State -2, Voice Carnival Acrobatics]
+type = PlaySnd
+trigger1 = !IsHelper && (Time = 1 && stateno = [1200, 1203])
+value = S20, 2
+channel = 0
+
+[State -2, Voice Balloon Pop]
+type = PlaySnd
+trigger1 = !IsHelper && (Time = 1 && stateno = [1300, 1303])
+value = S20, 3
+channel = 0
+
+[State -2, Voice The Puppet Show]
+type = PlaySnd
+trigger1 = !IsHelper && (Time = 1 && stateno = [1500, 1503])
+value = S20, 4
+channel = 0
+
+[State -2, Voice Playing Dead]
+type = PlaySnd
+trigger1 = !IsHelper && (Time = 1 && stateno = [1600, 1603])
+value = S20, 5
+channel = 0
+
+[State -2, Voice throw]
+type = PlaySnd
+trigger1 = !IsHelper && (Time = 1 && stateno = 810)
+value = S13, 0
+channel = 0
+
+[State -2, Voice dizzied]
+type = PlaySnd
+trigger1 = !IsHelper && (Time = 1 && stateno = 6565300)
+value = S16, 0
+channel = 0
+
+[State -2, Voice SA I]
+type = PlaySnd
+trigger1 = !IsHelper && (Time = 1 && stateno = 3100)
+value = S21, 0
+channel = 0
+ignorehitpause = 1
+
+[State -2, Voice SA II]
+type = PlaySnd
+trigger1 = !IsHelper && (Time = 1 && stateno = 3200)
+value = S21, 1
+channel = 0
+ignorehitpause = 1
+
+[State -2, Voice SA III]
+type = PlaySnd
+trigger1 = !IsHelper && (Time = 1 && stateno = 3300)
+value = S21, 2
+channel = 0
+ignorehitpause = 1
+
+[State -2, Voice hurt]
+type = PlaySnd
+trigger1 = !IsHelper && (Alive && Time = 0 && Random < 650 && (stateno = 5000 || stateno = 5010 || stateno = 5020 || stateno = 5070))
+value = S14, Random % 6
+channel = 0
+ignorehitpause = 1
+
+[State -2, Voice KO]
+type = PlaySnd
+trigger1 = !IsHelper && (!Alive && Map(kocry) = 0)
+value = S15, 0
+channel = 0
+ignorehitpause = 1
+
+[State -2, Voice KO once]
+type = MapSet
+trigger1 = !IsHelper && !Alive && Map(kocry) = 0
+map = "kocry"
+value = 1
+ignorehitpause = 1
+
+[State -2, Voice KO reset]
+type = MapSet
+trigger1 = !IsHelper && Alive && Map(kocry) != 0
+map = "kocry"
+value = 0
+
+[State -2, Voice intro]
+type = PlaySnd
+trigger1 = !IsHelper && (stateno = 191 && Time = 20)
+value = S30, Random % 3
+channel = 0
+
+[State -2, Voice win]
+type = PlaySnd
+trigger1 = !IsHelper && ((stateno = 180 || stateno = 181) && Time = 25)
+value = S31, Random % 5
+channel = 0
+
+[State -2, Voice taunt]
+type = PlaySnd
+trigger1 = !IsHelper && (stateno = 195 && Time = 4)
+value = S32, 0
+channel = 0
 
 [State -2, Armor break flag]
 type = MapSet

@@ -5,16 +5,26 @@ milo, stages/rooftop.def
 andre, stages/clubflow.def
 faye, stages/mpchq.def
 pagliacci, stages/marsstadium.def
+; Maximus Mars is the final boss of arcade mode for everyone (order 2 = fought last). Still selectable.
+; As the CPU's opponent he brings his two other forms (external/mods/forboss.lua): one best-of-three fight.
+mars, stages/mpclab.def, order=2
+; The two boss forms are not on the grid (exclude=1), not in Random Select and never opponents on their own (order=0).
+; They are picked on Maximus Mars' cell with a secret input (forboss.lua): hold START for one second, then, still
+; holding it, press any PUNCH for Project Zero Mars or any KICK for the Collapse form. Not offered in netplay.
+pzmars, stages/mpclab.def, order=0, ordersurvival=0, exclude=1
+pzmars2, stages/mpclab.def, order=0, ordersurvival=0, exclude=1
+candre, stages/mpcbreach.def, order=0, ordersurvival=0, exclude=1
 
 [ExtraStages]
 stages/rooftop.def
 stages/clubflow.def
 stages/mpchq.def
 stages/marsstadium.def
+stages/mpclab.def
 
 [Options]
  ;Number of fights in Arcade mode
-arcade.maxmatches = 4,0,0,0,0,0,0,0,0,0
+arcade.maxmatches = 4,1,0,0,0,0,0,0,0,0
 team.maxmatches = 4,1,1,0,0,0,0,0,0,0
 timeattack.maxmatches = 6,1,1,0,0,0,0,0,0,0
 survival.maxmatches = -1,0,0,0,0,0,0,0,0,0

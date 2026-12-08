@@ -1,0 +1,43 @@
+; Project Zero Mars, the Collapse (boss, third bar, one arm): Project Zero Mars with the Collapse clips swapped in as they arrive
+; Character, story and world created and written by Scott Balcom (original story: Fist of Retribution: Project Zero).
+[Info]
+name = "Project Zero Mars Collapse"
+displayname = "Maximus Mars"
+versiondate = 11,18,2026
+mugenversion = 1.1
+author = "Scott Balcom / Claude (prototype)"
+pal.defaults = 1,2,3,4,5,6
+localcoord = 320,240
+
+[Files]
+cmd = mars.cmd
+cns = mars.cns
+st = mars.cns
+stcommon = common1.cns
+sprite = mars.sff
+anim = mars.air
+sound = mars.snd
+movelist = movelist.dat
+pal1 = mars_default.act
+pal2 = mars_ivory.act
+pal3 = mars_navy.act
+pal4 = mars_charcoal.act
+pal5 = mars_burgundy.act
+pal6 = mars_forest.act
+pal7 = mars_emperor.act
+
+; Colour select as in 3rd Strike: the button that picks the fighter picks the colour.
+; LP MP HP = colours 1-3, LK MK HK = colours 4-6; LP+MK+HP together, or START held with any button, = colour 7.
+[Palette Keymap]
+x = 1
+y = 2
+z = 3
+a = 4
+b = 5
+c = 6
+x2 = 7
+y2 = 7
+z2 = 7
+a2 = 7
+b2 = 7
+c2 = 7

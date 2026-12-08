@@ -1,0 +1,455 @@
+;Fist of Retribution: Project Zero - MPC Laboratory, after the breakout (corrupted André's stage)
+;The same laboratory as mpclab, moments later: the great tank is shattered and empty, Project Zero is inside André.
+;Painted in ChatGPT as an edit of the lab master; everything that moves is made by stage_candre/build_breach.py.
+[Info]
+name = "MPC Laboratory - Containment Breach"
+displayname = "MPC Laboratory - Containment Breach"
+versiondate = 12,08,2026
+mugenversion = 1.0
+author = "Scott Balcom / Claude"
+
+[Camera]
+startx = 0
+starty = 0
+boundleft = -318
+boundright = 318
+boundhigh = -40
+boundlow = 0
+verticalfollow = .2
+floortension = 0
+tension = 60
+startzoom = 1
+zoomout = 1
+zoomin = 1
+cuthigh = 0
+cutlow = 0
+
+[PlayerInfo]
+p1startx = -293
+p1starty = 0
+p1facing = 1
+p2startx = 293
+p2starty = 0
+p2facing = -1
+leftbound = -1000
+rightbound = 1000
+
+[Bound]
+screenleft = 72
+screenright = 72
+
+[StageInfo]
+zoffset = 660
+autoturn = 1
+resetBG = 1
+localcoord = 1280, 720
+xscale = 1
+yscale = 1
+
+[Shadow]
+intensity = 70
+color = 0,20,12
+yscale = .22
+fade.range = 0,0
+
+[Reflection]
+intensity = 60
+
+[Music]
+bgmusic = sound/CAndre_Stage.mp3
+bgmvolume = 100
+
+[BGdef]
+spr = mpcbreach.sff
+debugbg = 0
+
+[BG Laboratory]
+type = normal
+spriteno = 1, 0
+layerno = 0
+start = 0, -40
+delta = 1, 1
+mask = 0
+
+[BG Fan left]
+type = anim
+actionno = 30
+layerno = 0
+start = -426, 89
+delta = 1, 1
+mask = 1
+
+[BG Fan right]
+type = anim
+actionno = 31
+layerno = 0
+start = 296, 89
+delta = 1, 1
+mask = 1
+
+; (Scott, 8 Dec: no Mars on the catwalk for now; his sprites 60/62 and action 60 stay in the file, unused)
+
+[BG Smoke]
+type = normal
+spriteno = 85, 0
+layerno = 0
+start = -958, -40
+delta = 1, 1
+tile = 1, 0
+velocity = -0.3, 0
+mask = 1
+
+[BG Beacon left]
+type = anim
+actionno = 80
+layerno = 0
+start = -464, 203
+delta = 1, 1
+trans = add
+
+[BG Beacon right]
+type = anim
+actionno = 81
+layerno = 0
+start = 465, 203
+delta = 1, 1
+trans = add
+
+[BG Spilled liquid]
+type = anim
+actionno = 10
+layerno = 0
+start = -718, 340
+delta = 1, 1
+trans = add
+
+[BG Violet cracks]
+type = anim
+actionno = 12
+layerno = 0
+start = -658, 460
+delta = 1, 1
+trans = add
+
+[BG Sparks upper cable]
+type = anim
+actionno = 14
+layerno = 0
+start = 55, 213
+delta = 1, 1
+trans = add
+
+[BG Sparks lower cable]
+type = anim
+actionno = 15
+layerno = 0
+start = -98, 315
+delta = 1, 1
+trans = add
+
+[BG Monitors left]
+type = anim
+actionno = 40
+layerno = 0
+start = -958, 380
+delta = 1, 1
+trans = add
+
+[BG Monitors right]
+type = anim
+actionno = 41
+layerno = 0
+start = 822, 380
+delta = 1, 1
+trans = add
+
+[BG Ceiling light]
+type = anim
+actionno = 42
+layerno = 0
+start = 572, -40
+delta = 1, 1
+trans = add
+
+; Mars beside the shattered tank. Action 61 is nothing at all: his own fighter code switches element 77 to it when he fights.
+[Begin Action 60]
+60,0, 0,0, 10
+60,1, 0,0, 10
+60,2, 0,0, 10
+60,3, 0,0, 10
+60,4, 0,0, 10
+60,5, 0,0, 10
+60,6, 0,0, 10
+60,7, 0,0, 10
+60,8, 0,0, 10
+60,9, 0,0, 10
+60,10, 0,0, 10
+60,11, 0,0, 10
+60,12, 0,0, 10
+
+[Begin Action 61]
+-1,-1, 0,0, -1
+
+[Begin Action 10]
+10,0, 0,0, 14, , A
+10,1, 0,0, 14, , A
+10,2, 0,0, 16, , A
+10,3, 0,0, 26, , A
+10,2, 0,0, 16, , A
+10,1, 0,0, 14, , A
+10,0, 0,0, 14, , A
+-1,-1, 0,0, 40
+
+[Begin Action 12]
+12,1, 0,0, 3, , A
+12,2, 0,0, 4, , A
+12,1, 0,0, 4, , A
+12,0, 0,0, 4, , A
+12,1, 0,0, 3, , A
+12,2, 0,0, 5, , A
+12,1, 0,0, 5, , A
+12,0, 0,0, 10, , A
+-1,-1, 0,0, 31
+12,1, 0,0, 3, , A
+12,2, 0,0, 4, , A
+12,1, 0,0, 4, , A
+12,0, 0,0, 4, , A
+12,1, 0,0, 3, , A
+12,2, 0,0, 5, , A
+12,1, 0,0, 5, , A
+12,0, 0,0, 10, , A
+-1,-1, 0,0, 31
+12,1, 0,0, 3, , A
+12,2, 0,0, 4, , A
+12,1, 0,0, 4, , A
+12,0, 0,0, 4, , A
+12,1, 0,0, 3, , A
+12,2, 0,0, 5, , A
+12,1, 0,0, 5, , A
+12,0, 0,0, 10, , A
+-1,-1, 0,0, 31
+12,1, 0,0, 3, , A
+12,2, 0,0, 4, , A
+12,1, 0,0, 4, , A
+12,0, 0,0, 4, , A
+12,1, 0,0, 3, , A
+12,2, 0,0, 5, , A
+12,1, 0,0, 5, , A
+12,0, 0,0, 10, , A
+-1,-1, 0,0, 32
+12,1, 0,0, 3, , A
+12,2, 0,0, 4, , A
+12,1, 0,0, 4, , A
+12,0, 0,0, 4, , A
+12,1, 0,0, 3, , A
+12,2, 0,0, 5, , A
+12,1, 0,0, 5, , A
+12,0, 0,0, 10, , A
+-1,-1, 0,0, 31
+12,1, 0,0, 3, , A
+12,2, 0,0, 4, , A
+12,1, 0,0, 4, , A
+12,0, 0,0, 4, , A
+12,1, 0,0, 3, , A
+12,2, 0,0, 5, , A
+12,1, 0,0, 5, , A
+12,0, 0,0, 10, , A
+-1,-1, 0,0, 31
+12,1, 0,0, 3, , A
+12,2, 0,0, 4, , A
+12,1, 0,0, 4, , A
+12,0, 0,0, 4, , A
+12,1, 0,0, 3, , A
+12,2, 0,0, 5, , A
+12,1, 0,0, 5, , A
+12,0, 0,0, 10, , A
+-1,-1, 0,0, 31
+12,1, 0,0, 3, , A
+12,2, 0,0, 4, , A
+12,1, 0,0, 4, , A
+12,0, 0,0, 4, , A
+12,1, 0,0, 3, , A
+12,2, 0,0, 5, , A
+12,1, 0,0, 5, , A
+12,0, 0,0, 10, , A
+-1,-1, 0,0, 32
+12,1, 0,0, 3, , A
+12,2, 0,0, 4, , A
+12,1, 0,0, 4, , A
+12,0, 0,0, 4, , A
+12,1, 0,0, 3, , A
+12,2, 0,0, 5, , A
+12,1, 0,0, 5, , A
+12,0, 0,0, 10, , A
+-1,-1, 0,0, 31
+12,1, 0,0, 3, , A
+12,2, 0,0, 4, , A
+12,1, 0,0, 4, , A
+12,0, 0,0, 4, , A
+12,1, 0,0, 3, , A
+12,2, 0,0, 5, , A
+12,1, 0,0, 5, , A
+12,0, 0,0, 10, , A
+-1,-1, 0,0, 31
+12,1, 0,0, 3, , A
+12,2, 0,0, 4, , A
+12,1, 0,0, 4, , A
+12,0, 0,0, 4, , A
+12,1, 0,0, 3, , A
+12,2, 0,0, 5, , A
+12,1, 0,0, 5, , A
+12,0, 0,0, 10, , A
+-1,-1, 0,0, 31
+12,1, 0,0, 3, , A
+12,2, 0,0, 4, , A
+12,1, 0,0, 4, , A
+12,0, 0,0, 4, , A
+12,1, 0,0, 3, , A
+12,2, 0,0, 5, , A
+12,1, 0,0, 5, , A
+12,0, 0,0, 10, , A
+-1,-1, 0,0, 31
+12,1, 0,0, 3, , A
+12,2, 0,0, 4, , A
+12,1, 0,0, 4, , A
+12,0, 0,0, 4, , A
+12,1, 0,0, 3, , A
+12,2, 0,0, 5, , A
+12,1, 0,0, 5, , A
+12,0, 0,0, 10, , A
+-1,-1, 0,0, 32
+
+[Begin Action 14]
+-1,-1, 0,0, 96
+14,0, 0,0, 2, , A
+14,1, 0,0, 2, , A
+14,2, 0,0, 2, , A
+14,3, 0,0, 2, , A
+14,4, 0,0, 2, , A
+14,5, 0,0, 2, , A
+14,6, 0,0, 2, , A
+14,7, 0,0, 2, , A
+14,8, 0,0, 2, , A
+14,9, 0,0, 2, , A
+-1,-1, 0,0, 22
+14,0, 0,0, 2, , A
+14,1, 0,0, 2, , A
+14,2, 0,0, 2, , A
+14,3, 0,0, 2, , A
+14,4, 0,0, 2, , A
+14,5, 0,0, 2, , A
+-1,-1, 0,0, 171
+14,0, 0,0, 2, , A
+14,1, 0,0, 2, , A
+14,2, 0,0, 2, , A
+14,3, 0,0, 2, , A
+14,4, 0,0, 2, , A
+14,5, 0,0, 2, , A
+14,6, 0,0, 2, , A
+14,7, 0,0, 2, , A
+14,8, 0,0, 2, , A
+14,9, 0,0, 2, , A
+-1,-1, 0,0, 58
+
+[Begin Action 15]
+-1,-1, 0,0, 31
+14,0, 0,0, 2, , A
+14,1, 0,0, 2, , A
+14,2, 0,0, 2, , A
+14,3, 0,0, 2, , A
+14,4, 0,0, 2, , A
+14,5, 0,0, 2, , A
+14,6, 0,0, 2, , A
+14,7, 0,0, 2, , A
+14,8, 0,0, 2, , A
+14,9, 0,0, 2, , A
+-1,-1, 0,0, 214
+14,0, 0,0, 2, , A
+14,1, 0,0, 2, , A
+14,2, 0,0, 2, , A
+14,3, 0,0, 2, , A
+14,4, 0,0, 2, , A
+14,5, 0,0, 2, , A
+14,6, 0,0, 2, , A
+14,7, 0,0, 2, , A
+14,8, 0,0, 2, , A
+14,9, 0,0, 2, , A
+-1,-1, 0,0, 9
+14,0, 0,0, 2, , A
+14,1, 0,0, 2, , A
+14,2, 0,0, 2, , A
+14,3, 0,0, 2, , A
+14,4, 0,0, 2, , A
+-1,-1, 0,0, 127
+
+[Begin Action 30]
+30,0, 0,0, 6
+30,1, 0,0, 6
+30,2, 0,0, 6
+30,3, 0,0, 6
+30,4, 0,0, 6
+30,5, 0,0, 6
+
+[Begin Action 31]
+31,0, 0,0, 150
+31,1, 0,0, 5
+31,2, 0,0, 7
+31,1, 0,0, 9
+31,0, 0,0, 240
+31,1, 0,0, 6
+31,0, 0,0, 90
+
+[Begin Action 40]
+-1,-1, 0,0, 46
+40,0, 0,0, 3, , A
+-1,-1, 0,0, 5
+40,1, 0,0, 2, , A
+-1,-1, 0,0, 80
+40,0, 0,0, 8, , A
+-1,-1, 0,0, 31
+40,1, 0,0, 3, , A
+40,0, 0,0, 4, , A
+-1,-1, 0,0, 58
+
+[Begin Action 41]
+41,1, 0,0, 2, , A
+-1,-1, 0,0, 80
+41,0, 0,0, 8, , A
+-1,-1, 0,0, 31
+41,1, 0,0, 3, , A
+41,0, 0,0, 4, , A
+-1,-1, 0,0, 58
+-1,-1, 0,0, 46
+41,0, 0,0, 3, , A
+-1,-1, 0,0, 5
+
+[Begin Action 42]
+-1,-1, 0,0, 120
+42,1, 0,0, 2, , A
+-1,-1, 0,0, 3
+42,0, 0,0, 2, , A
+-1,-1, 0,0, 4
+42,1, 0,0, 5, , A
+-1,-1, 0,0, 260
+42,0, 0,0, 3, , A
+-1,-1, 0,0, 77
+
+[Begin Action 80]
+80,0, 0,0, 7, , A
+80,1, 0,0, 8, , A
+80,2, 0,0, 7, , A
+80,3, 0,0, 8, , A
+80,4, 0,0, 7, , A
+80,5, 0,0, 8, , A
+80,6, 0,0, 7, , A
+80,7, 0,0, 8, , A
+
+[Begin Action 81]
+80,4, 0,0, 7, , A
+80,5, 0,0, 8, , A
+80,6, 0,0, 7, , A
+80,7, 0,0, 8, , A
+80,0, 0,0, 7, , A
+80,1, 0,0, 8, , A
+80,2, 0,0, 7, , A
+80,3, 0,0, 8, , A

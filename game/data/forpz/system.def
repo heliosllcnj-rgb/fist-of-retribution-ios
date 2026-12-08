@@ -202,14 +202,24 @@ menu.itemname.menuversus.back = BACK
 ; story arcs menu items are automatically added before storymode.back
 
 ; Submenu: Network
+; Fist of Retribution: the items are run by external/mods/foronline.lua
+menu.itemname.menuonline = ONLINE
+menu.itemname.menuonline.onranked = RANKED MATCH
+menu.itemname.menuonline.onroomcreate = CREATE ROOM
+menu.itemname.menuonline.onroomjoin = JOIN ROOM
+menu.itemname.menuonline.onleaderboard = LEADERBOARD
+menu.itemname.menuonline.onname = PLAYER NAME
+menu.itemname.menuonline.menulan = SAME WI-FI
+menu.itemname.menuonline.menulan.onlanhost = HOST
+menu.itemname.menuonline.menulan.onlanjoin = JOIN
+menu.itemname.menuonline.menulan.back = BACK
+menu.itemname.menuonline.back = BACK
 
 ; known IP addresses show up before serverjoin.back item
 
 ; This group is hidden and should not be moved to other menus.
 ; It's opened automatically, after synchronization with online player.
 menu.itemname.server.netplayversus = VERSUS 2P
-menu.itemname.server.netplayteamcoop = ARCADE CO-OP
-menu.itemname.server.netplaysurvivalcoop = SURVIVAL CO-OP
 menu.itemname.server.back = EXIT
 
 ; Submenu: Practice
@@ -2504,12 +2514,12 @@ item.name.active2.font = 2,0,1
 item.name.uppercase = 1
 ;item.face.anim = 
 item.face.spr = 9000, 0
-item.face.offset = 700, 164
+item.face.offset = 754, 161
 item.face.facing = 1
-item.face.scale = 0.36, 0.36
+item.face.scale = 0.085, 0.085
 ;item.face.window = 0, 0, 1280, 720
 item.face.num = 4
-item.face.spacing = 38, 48
+item.face.spacing = 44, 48
 ;item.face.bg.anim = 
 item.face.bg.spr = 150,0
 item.face.bg.offset = 0, 0

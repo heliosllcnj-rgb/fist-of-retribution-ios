@@ -185,8 +185,11 @@ end
 -- external module, without conflicting with default scripts.
 start.t_aiRampData = {}
 start.t_aiRampData.arcade = function()
+	-- Fist of Retribution: the single arcade ladder is five fights (four fighters, then Mars), so the climb is
+	-- fitted to it here instead of read from config.ini: the setting for fights 1-2, then +1, +2, and +3 for Mars
+	-- (4,4,5,6,7 at the default level 4; never above 8). CPU LEVEL CLIMB in the options still turns it on or off.
 	if start.p[2].teamMode == 0 then -- Single
-		return gameOption('Arcade.arcade.AIramp.start')[1], gameOption('Arcade.arcade.AIramp.start')[2], gameOption('Arcade.arcade.AIramp.end')[1], gameOption('Arcade.arcade.AIramp.end')[2]
+		return 0, 0, 3, 3
 	else -- Simul / Turns / Tag
 		return gameOption('Arcade.team.AIramp.start')[1], gameOption('Arcade.team.AIramp.start')[2], gameOption('Arcade.team.AIramp.end')[1], gameOption('Arcade.team.AIramp.end')[2]
 	end

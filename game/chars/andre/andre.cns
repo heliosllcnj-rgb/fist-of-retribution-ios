@@ -324,26 +324,26 @@ ignorehitpause = 1
 [State -2, Gain start class 11]
 type = PowerAdd
 triggerall = var(5) <= 0
-trigger1 = Time = 1 && (stateno = 1100 || stateno = 1101 || stateno = 1102 || stateno = 1103 || stateno = 1300 || stateno = 1301 || stateno = 1302 || stateno = 1303)
+trigger1 = Time = 1 && (stateno = 1100 || stateno = 1101 || stateno = 1102 || stateno = 1103 || stateno = 1300 || stateno = 1301 || stateno = 1302 || stateno = 1303 || stateno = 1600 || stateno = 1601 || stateno = 1602 || stateno = 1603)
 value = floor((3) * 1.2 * 1000 / ifelse(Map(sa) = 2, 128, ifelse(Map(sa) = 3, 80, 112)) + .5)
 
 [State -2, Gain hit class 11]
 type = PowerAdd
 triggerall = var(5) <= 0
-trigger1 = HitCount > var(36) && (stateno = 1100 || stateno = 1101 || stateno = 1102 || stateno = 1103 || stateno = 1300 || stateno = 1301 || stateno = 1302 || stateno = 1303)
+trigger1 = HitCount > var(36) && (stateno = 1100 || stateno = 1101 || stateno = 1102 || stateno = 1103 || stateno = 1300 || stateno = 1301 || stateno = 1302 || stateno = 1303 || stateno = 1600 || stateno = 1601 || stateno = 1602 || stateno = 1603)
 value = floor((ifelse(HitCount = 1, 15, 2) * ifelse(ComboCount <= 1, 32, ifelse(ComboCount >= 16, 1, 32 - (ComboCount - 1) * 2)) / 32.0) * 1.2 * 1000 / ifelse(Map(sa) = 2, 128, ifelse(Map(sa) = 3, 80, 112)) + .5)
 ignorehitpause = 1
 
 [State -2, Gain hit class 11 (defender)]
 type = TargetPowerAdd
-trigger1 = HitCount > var(36) && numtarget && (stateno = 1100 || stateno = 1101 || stateno = 1102 || stateno = 1103 || stateno = 1300 || stateno = 1301 || stateno = 1302 || stateno = 1303)
+trigger1 = HitCount > var(36) && numtarget && (stateno = 1100 || stateno = 1101 || stateno = 1102 || stateno = 1103 || stateno = 1300 || stateno = 1301 || stateno = 1302 || stateno = 1303 || stateno = 1600 || stateno = 1601 || stateno = 1602 || stateno = 1603)
 value = floor(ifelse(HitCount = 1, 15, 2) / 3 * 1.2 * 1000 / ifelse((target, Map(sagl)) > 0, (target, Map(sagl)), 112) + .5)
 ignorehitpause = 1
 
 [State -2, Gain guard class 11]
 type = PowerAdd
 triggerall = var(5) <= 0
-trigger1 = MoveGuarded && var(37) = 0 && (stateno = 1100 || stateno = 1101 || stateno = 1102 || stateno = 1103 || stateno = 1300 || stateno = 1301 || stateno = 1302 || stateno = 1303)
+trigger1 = MoveGuarded && var(37) = 0 && (stateno = 1100 || stateno = 1101 || stateno = 1102 || stateno = 1103 || stateno = 1300 || stateno = 1301 || stateno = 1302 || stateno = 1303 || stateno = 1600 || stateno = 1601 || stateno = 1602 || stateno = 1603)
 value = floor((10) * 1.2 * 1000 / ifelse(Map(sa) = 2, 128, ifelse(Map(sa) = 3, 80, 112)) + .5)
 ignorehitpause = 1
 
@@ -4593,6 +4593,103 @@ trigger1 = AnimTime = 0
 value = 0
 ctrl = 1
 
+; Forward throw: Clinch Knee. He holds them, drives a knee into the body and shoves them down in front of him.
+[Statedef 805]
+type = S
+movetype = A
+physics = S
+juggle = 0
+velset = 0,0
+ctrl = 0
+anim = 805
+sprpriority = 2
+
+[State 805, Grab]
+type = HitDef
+trigger1 = Time = 0
+attr = S, NT
+hitflag = M-
+priority = 1, Miss
+sparkno = -1
+p1sprpriority = 1
+p1facing = 1
+p2facing = 1
+p1stateno = 815
+p2stateno = 820
+guard.dist = 0
+fall = 1
+
+[State 805, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+; Back throw: Arm Drag (4+LP+LK)
+[Statedef 815]
+type = S
+movetype = A
+physics = N
+anim = 815
+velset = 0,0
+sprpriority = 2
+poweradd = 30
+
+[State 815, Hold]
+type = TargetBind
+trigger1 = Time < 10
+pos = 34, 0
+
+[State 815, Pull]
+type = TargetBind
+trigger1 = Time >= 10 && Time < 14
+pos = 22, -4
+
+[State 815, Pivot]
+type = TargetBind
+trigger1 = Time >= 14 && Time < 18
+pos = 0, -10
+
+[State 815, Behind]
+type = TargetBind
+trigger1 = Time >= 18 && Time <= 20
+pos = -26, -8
+
+[State 815, Teched]
+type = ChangeState
+trigger1 = Time < 10
+trigger1 = NumTarget = 0
+trigger2 = Time < 10
+trigger2 = NumTarget > 0
+trigger2 = Target, MoveType != H
+value = 830
+
+[State 815, Face]
+type = TargetFacing
+trigger1 = Time = 20
+value = 1
+
+[State 815, Damage]
+type = TargetLifeAdd
+trigger1 = Time = 20
+value = -120
+
+[State 815, Release]
+type = TargetState
+trigger1 = Time = 20
+value = 825
+
+[State 815, Shake]
+type = EnvShake
+trigger1 = Time = 26
+time = 8
+
+[State 815, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
 [Statedef 810]
 type = S
 movetype = A
@@ -4604,23 +4701,8 @@ poweradd = 30
 
 [State 810, Hold]
 type = TargetBind
-trigger1 = Time < 8
-pos = 34, 0
-
-[State 810, Pull]
-type = TargetBind
-trigger1 = Time >= 8 && Time < 13
-pos = 24, -4
-
-[State 810, Pivot]
-type = TargetBind
-trigger1 = Time >= 13 && Time < 16
-pos = 2, -8
-
-[State 810, Behind]
-type = TargetBind
-trigger1 = Time = 16
-pos = -24, -6
+trigger1 = Time < 22
+pos = 30 + ifelse(Time = [12, 15], 2, 0), 0
 
 [State 810, Teched]
 type = ChangeState
@@ -4631,31 +4713,69 @@ trigger2 = NumTarget > 0
 trigger2 = Target, MoveType != H
 value = 830
 
-[State 810, Face]
-type = TargetFacing
-trigger1 = Time = 16
-value = 1
-
-[State 810, Damage]
+[State 810, The knee]
 type = TargetLifeAdd
-trigger1 = Time = 16
-value = -120
+trigger1 = Time = 12
+value = -40
+kill = 0
+
+[State 810, Knee sound]
+type = PlaySnd
+trigger1 = Time = 12
+value = F5, 2
+
+[State 810, Knee spark]
+type = Explod
+trigger1 = Time = 12
+anim = F1
+postype = p1
+pos = 26, -48
+sprpriority = 6
+
+[State 810, Knee shake]
+type = EnvShake
+trigger1 = Time = 12
+time = 6
+ampl = 3
+
+[State 810, The shove]
+type = TargetLifeAdd
+trigger1 = Time = 22
+value = -80
 
 [State 810, Release]
 type = TargetState
-trigger1 = Time = 16
-value = 825
-
-[State 810, Shake]
-type = EnvShake
 trigger1 = Time = 22
-time = 8
+value = 824
 
 [State 810, End]
 type = ChangeState
 trigger1 = AnimTime = 0
 value = 0
 ctrl = 1
+
+; Shoved to the floor in front of Andre (custom state, runs on the opponent)
+[Statedef 824]
+type = A
+movetype = H
+physics = N
+velset = -4.4,-3.0
+
+[State 824, Anim]
+type = ChangeAnim
+trigger1 = Time = 0
+value = ifelse(SelfAnimExist(5030), 5030, 5000)
+
+[State 824, Gravity]
+type = VelAdd
+trigger1 = 1
+y = .5
+
+[State 824, Hit ground]
+type = SelfState
+trigger1 = Vel Y > 0
+trigger1 = Pos Y >= 0
+value = 5100
 
 ; Being thrown (custom state, runs on the opponent)
 [Statedef 820]
@@ -7015,6 +7135,338 @@ type = ChangeState
 trigger1 = AnimTime = 0
 value = 0
 ctrl = 1
+
+;===========================================================================
+; Special move: Lights Out (63214+P) - command grab: clinch, slip behind, rear naked choke
+;---------------------------------------------------------------------------
+; Lights Out L - the clinch: catches on ticks 7 to 9, 140 damage
+[Statedef 1600]
+type = S
+movetype = A
+physics = S
+anim = 1600
+ctrl = 0
+sprpriority = 2
+velset = 0,0
+
+[State 1600, Step in]
+type = VelSet
+trigger1 = Time = [1, 7]
+x = 2.0
+
+[State 1600, Planted]
+type = VelSet
+trigger1 = Time = 8
+x = 0
+
+[State 1600, Clinch]
+type = HitDef
+trigger1 = Time = 0
+attr = S, ST
+hitflag = M-
+priority = 1, Miss
+sparkno = -1
+p1sprpriority = 3
+p1facing = 1
+p2facing = 1
+p1stateno = 1610
+p2stateno = 1620
+guard.dist = 0
+fall = 1
+
+[State 1600, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Lights Out M - the clinch: catches on ticks 9 to 11, 155 damage
+[Statedef 1601]
+type = S
+movetype = A
+physics = S
+anim = 1601
+ctrl = 0
+sprpriority = 2
+velset = 0,0
+
+[State 1601, Step in]
+type = VelSet
+trigger1 = Time = [1, 9]
+x = 2.6
+
+[State 1601, Planted]
+type = VelSet
+trigger1 = Time = 10
+x = 0
+
+[State 1601, Clinch]
+type = HitDef
+trigger1 = Time = 0
+attr = S, ST
+hitflag = M-
+priority = 1, Miss
+sparkno = -1
+p1sprpriority = 3
+p1facing = 1
+p2facing = 1
+p1stateno = 1610
+p2stateno = 1620
+guard.dist = 0
+fall = 1
+
+[State 1601, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Lights Out H - the clinch: catches on ticks 12 to 14, 170 damage
+[Statedef 1602]
+type = S
+movetype = A
+physics = S
+anim = 1602
+ctrl = 0
+sprpriority = 2
+velset = 0,0
+
+[State 1602, Step in]
+type = VelSet
+trigger1 = Time = [1, 12]
+x = 3.0
+
+[State 1602, Planted]
+type = VelSet
+trigger1 = Time = 13
+x = 0
+
+[State 1602, Clinch]
+type = HitDef
+trigger1 = Time = 0
+attr = S, ST
+hitflag = M-
+priority = 1, Miss
+sparkno = -1
+p1sprpriority = 3
+p1facing = 1
+p2facing = 1
+p1stateno = 1610
+p2stateno = 1620
+guard.dist = 0
+fall = 1
+
+[State 1602, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Lights Out EX - the clinch: catches on ticks 6 to 8, 200 damage
+[Statedef 1603]
+type = S
+movetype = A
+physics = S
+anim = 1603
+ctrl = 0
+sprpriority = 2
+velset = 0,0
+
+[State 1603, Meter]
+type = PowerAdd
+trigger1 = Time = 0
+value = -ceil(40000.0 / ifelse(Map(sa) = 2, 128, ifelse(Map(sa) = 3, 80, 112)))
+
+[State 1603, EX flash]
+type = PalFX
+trigger1 = Time = 0
+time = 8
+add = 90, 90, 40
+
+[State 1603, Step in]
+type = VelSet
+trigger1 = Time = [1, 6]
+x = 3.6
+
+[State 1603, Planted]
+type = VelSet
+trigger1 = Time = 7
+x = 0
+
+[State 1603, Clinch]
+type = HitDef
+trigger1 = Time = 0
+attr = S, ST
+hitflag = M-
+priority = 1, Miss
+sparkno = -1
+p1sprpriority = 3
+p1facing = 1
+p2facing = 1
+p1stateno = 1610
+p2stateno = 1620
+guard.dist = 0
+fall = 1
+
+[State 1603, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+; The choke. He ducks round behind them (8 ticks), turns, locks it in, kicks their legs out, squeezes three times
+; and lets them fall. They are held by 1620; from the turn on they hang in front of him.
+[Statedef 1610]
+type = S
+movetype = A
+physics = N
+velset = 0,0
+ctrl = 0
+anim = 1610
+sprpriority = 3
+poweradd = 60
+
+[State 1610, No pushing: he passes through them, then holds them against him]
+type = PlayerPush
+trigger1 = AnimElemNo(0) < 17
+value = 0
+
+[State 1610, Round behind them]
+type = PosAdd
+trigger1 = Time < 8
+x = (P2Dist X + 20) / (8 - Time)
+
+[State 1610, Turn to their back]
+type = Turn
+trigger1 = Time = 8
+
+[State 1610, They face away from him]
+type = TargetFacing
+trigger1 = Time = 8
+value = 1
+
+[State 1610, In the choke]
+type = TargetBind
+trigger1 = Time >= 8 && AnimElemNo(0) < 15
+time = 1
+pos = 15 + ifelse(AnimElemNo(0) >= 9 && (Time % 6) < 2, 1, 0), 0
+
+[State 1610, Lost them]
+type = ChangeState
+trigger1 = Time > 2 && Time < 60 && NumTarget = 0
+value = 0
+ctrl = 1
+
+[State 1610, The kick to the back of the legs]
+type = TargetLifeAdd
+trigger1 = AnimElem = 5
+value = -20
+kill = 0
+
+[State 1610, Kick sound]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = F5, 1
+
+[State 1610, Kick spark]
+type = Explod
+trigger1 = AnimElem = 5
+anim = F0
+postype = p1
+pos = 15, -18
+sprpriority = 6
+
+[State 1610, Squeeze]
+type = TargetLifeAdd
+trigger1 = AnimElem = 9 || AnimElem = 11 || AnimElem = 13
+value = -(ifelse(PrevStateNo = 1603, 53, ifelse(PrevStateNo = 1602, 43, ifelse(PrevStateNo = 1601, 38, 33))))
+kill = 0
+
+[State 1610, Squeeze shake]
+type = EnvShake
+trigger1 = AnimElem = 9 || AnimElem = 11 || AnimElem = 13
+time = 6
+ampl = 2
+
+[State 1610, Squeeze sound]
+type = PlaySnd
+trigger1 = AnimElem = 9 || AnimElem = 11 || AnimElem = 13
+value = F5, 0
+
+[State 1610, The drop]
+type = TargetLifeAdd
+trigger1 = AnimElem = 15
+value = -(ifelse(PrevStateNo = 1603, 21, ifelse(PrevStateNo = 1602, 21, ifelse(PrevStateNo = 1601, 21, 21))))
+
+[State 1610, Let go]
+type = TargetState
+trigger1 = AnimElem = 15
+value = 1621
+
+[State 1610, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+; Held in Lights Out (custom state, runs on the opponent): on their feet, then on their knees once their legs go
+[Statedef 1620]
+type = S
+movetype = H
+physics = N
+velset = 0,0
+sprpriority = 0
+
+[State 1620, Caught]
+type = ChangeAnim
+trigger1 = Time = 0
+value = ifelse(SelfAnimExist(5001), 5001, 5000)
+
+[State 1620, Stay put while he gets behind]
+type = PosFreeze
+trigger1 = 1
+
+[State 1620, On their knees]
+type = ChangeAnim
+trigger1 = (EnemyNear, StateNo) = 1610 && (EnemyNear, AnimElemNo(0)) >= 6 && Anim != 5021 && Anim != 5020
+value = ifelse(SelfAnimExist(5021), 5021, 5020)
+
+[State 1620, On their knees: held]
+type = StateTypeSet
+trigger1 = (EnemyNear, StateNo) = 1610 && (EnemyNear, AnimElemNo(0)) >= 6
+statetype = C
+
+[State 1620, Safety]
+type = SelfState
+trigger1 = Time > 12 && !gethitvar(isbound)
+trigger2 = (EnemyNear, StateNo) != 1610 && (EnemyNear, StateNo) != [1600, 1603]
+value = 5050
+
+; Dropped from the choke: they pitch forward onto the floor
+[Statedef 1621]
+type = A
+movetype = H
+physics = N
+velset = 1.4,-2.8
+
+[State 1621, Anim]
+type = ChangeAnim
+trigger1 = Time = 0
+value = ifelse(SelfAnimExist(5030), 5030, 5000)
+
+[State 1621, Gravity]
+type = VelAdd
+trigger1 = 1
+y = .5
+
+[State 1621, Hit ground]
+type = SelfState
+trigger1 = Vel Y > 0
+trigger1 = Pos Y >= 0
+value = 5100
 
 ;===========================================================================
 ; Super Art I: Sonic Dominion (236236+P) - palms together, then a volley of fist-shaped sonic strikes

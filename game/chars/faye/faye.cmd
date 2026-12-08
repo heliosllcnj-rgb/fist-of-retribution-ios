@@ -406,6 +406,14 @@ trigger2 = movecontact
 trigger2 = stateno = 200 || stateno = 210 || stateno = 230 || stateno = 400 || stateno = 410 || stateno = 430 || stateno = 440
 trigger3 = movecontact && (stateno = [1000, 1003] || stateno = [1100, 1103])
 
+[State -1, Back throw: Ghost Reversal]
+type = ChangeState
+value = 805
+triggerall = command = "throw" && command = "holdback"
+triggerall = statetype = S && ctrl
+trigger1 = p2bodydist X < 12 && p2statetype != A && p2movetype != H
+trigger1 = p2statetype != L
+
 [State -1, Shade Low]
 type = ChangeState
 value = 1220

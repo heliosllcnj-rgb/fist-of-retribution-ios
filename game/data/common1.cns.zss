@@ -379,8 +379,11 @@ if time = 0 {
 }
 
 #-------------------------------------------------------------------------------
+# Guard-hit animations follow this game's layout (each character's .air): 150/151 stand shaking / knocked back,
+# 152/153 crouch, 154/155 air. The stock numbering (150 stand, 151 crouch, 152 air) showed the standing art on a
+# crouching block and the crouching art on an air block.
 # Stand guard hit (knocked back)
-[StateDef 151; type: S; movetype: H; physics: S; anim: 150;]
+[StateDef 151; type: S; movetype: H; physics: S; anim: 151;]
 
 call IkSys_GuardKnockedBack(130);
 
@@ -388,14 +391,14 @@ call IkSys_GuardKnockedBack(130);
 # Crouch guard hit (shaking)
 [StateDef 152; type: C; movetype: H; physics: N; velset: 0, 0;]
 
-call IkSys_GuardShaking(151);
+call IkSys_GuardShaking(152);
 if time = 0 {
 	forceFeedback{waveform: square; time: 4}
 }
 
 #-------------------------------------------------------------------------------
 # Crouch guard hit (knocked back)
-[StateDef 153; type: C; movetype: H; physics: C; anim: 151;]
+[StateDef 153; type: C; movetype: H; physics: C; anim: 153;]
 
 call IkSys_GuardKnockedBack(131);
 
@@ -403,7 +406,7 @@ call IkSys_GuardKnockedBack(131);
 # Air guard hit (shaking)
 [StateDef 154; type: A; movetype: H; physics: N; velset: 0, 0;]
 
-changeAnim{value: 152}
+changeAnim{value: 154}
 if hitShakeOver {
 	changeState{value: 155}
 }
@@ -413,7 +416,7 @@ if time = 0 {
 
 #-------------------------------------------------------------------------------
 # Air guard hit (knocked away)
-[StateDef 155; type: A; movetype: H; physics: N; anim: 152;]
+[StateDef 155; type: A; movetype: H; physics: N; anim: 155;]
 
 if time = 0 {
 	hitVelSet{x: 1; y: 1}

@@ -204,6 +204,36 @@ command = ~B, DB, D, DF, F, z
 time = 24
 
 [Command]
+name = "HCB_PP"
+command = ~F, DF, D, DB, B, x+y
+time = 24
+
+[Command]
+name = "HCB_PP"
+command = ~F, DF, D, DB, B, x+z
+time = 24
+
+[Command]
+name = "HCB_PP"
+command = ~F, DF, D, DB, B, y+z
+time = 24
+
+[Command]
+name = "HCB_x"
+command = ~F, DF, D, DB, B, x
+time = 24
+
+[Command]
+name = "HCB_y"
+command = ~F, DF, D, DB, B, y
+time = 24
+
+[Command]
+name = "HCB_z"
+command = ~F, DF, D, DB, B, z
+time = 24
+
+[Command]
 name = "SA_QCF2_P"
 command = ~D, DF, F, D, DF, F, x
 time = 30
@@ -372,6 +402,43 @@ triggerall = statetype != A
 trigger1 = ctrl
 trigger2 = movecontact && (stateno = 1000 || stateno = 1001 || stateno = 1002 || stateno = 1003)
 trigger3 = movecontact && hitdefattr = SC, NA
+
+[State -1, Back throw: Arm Drag]
+type = ChangeState
+value = 805
+triggerall = command = "throw" && command = "holdback"
+triggerall = statetype = S && ctrl
+trigger1 = p2bodydist X < 12 && p2statetype != A && p2movetype != H
+trigger1 = p2statetype != L
+
+[State -1, Lights Out EX]
+type = ChangeState
+value = 1603
+triggerall = command = "HCB_PP"
+triggerall = power >= ceil(40000.0 / ifelse(Map(sa) = 2, 128, ifelse(Map(sa) = 3, 80, 112)))
+triggerall = statetype != A
+trigger1 = ctrl
+
+[State -1, Lights Out HP]
+type = ChangeState
+value = 1602
+triggerall = command = "HCB_z"
+triggerall = statetype != A
+trigger1 = ctrl
+
+[State -1, Lights Out MP]
+type = ChangeState
+value = 1601
+triggerall = command = "HCB_y"
+triggerall = statetype != A
+trigger1 = ctrl
+
+[State -1, Lights Out LP]
+type = ChangeState
+value = 1600
+triggerall = command = "HCB_x"
+triggerall = statetype != A
+trigger1 = ctrl
 
 [State -1, Rising Rhythm EX]
 type = ChangeState

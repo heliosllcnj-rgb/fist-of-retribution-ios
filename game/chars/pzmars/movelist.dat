@@ -1,0 +1,60 @@
+<#f0f000>:System:</>
+High / mid parry						_F <#bebebe>(tap)</>
+Low / mid parry						_D <#bebebe>(tap)</>
+Air parry							_AIR_F <#bebebe>(tap)</>
+Dash / Back dash						_F_F / _B_B
+Throw / Throw escape					^X_+^A
+Back throw						_B_+^X_+^A
+Universal Overhead					^Y_+^B
+Taunt								^Z_+^C
+
+<#f0f000>:Special Moves:</>
+Gravity Wave_EX							_QDF^P
+Imperial Attraction_EX					_QDB^P
+Emperor's March_EX						_QDF^K
+Gravity Crush_EX						_F_D_DF^P
+God Complex_EX							_B_DB_D_DF_F^P
+<#bebebe>Command grab: cannot be blocked, misses jumpers.</>
+Mortal Rejection_EX						_QDB^K
+
+<#f0f000>:Command Moves:</>
+Air throw: Denied Ascension			_AIR^X_+^A
+Know Your Place <#bebebe>(counter)</>			_B^Z
+Humiliation <#bebebe>(hits a floored opponent)</>	_DF^C
+Reprimand							^X ^Y
+Absolute Power						^Y _F^Y ^Z
+Royal Punishment						^A ^B _F^B
+Submission							_D^A _D^B
+
+<#f0f000>:Super Art I:</>
+Absolute Dominion <#bebebe>(1000)</>			_QDF_QDF^P
+
+<#f0f000>:Super Art II:</>
+Event Horizon <#bebebe>(1000)</>				_QDB_QDB^P
+
+<#f0f000>:Super Art III:</>
+The Weight of Humanity <#bebebe>(1000)</>		_QDF_QDF^K
+<#bebebe>A grab: cannot be blocked.</>
+
+<#f0f000>:Normals:</>
+Dismissal						^X
+Imperial Backfist						^Y
+Absolute Authority						^Z
+Disrespect						^A
+Royal Boot						^B
+Tyrant's Guillotine						^C
+Low Reprimand						_D^X
+Crushing Fist						_D^Y
+Ascending Authority						_D^Z
+Heel Check						_D^A
+Imperial Sweep						_D^B
+Fallen Kingdom						_D^C
+Air Reprimand						_AIR^X
+Descending Fist						_AIR^Y
+Meteor Hammer						_AIR^Z
+Imperial Knee						_AIR^A
+Gravity Heel						_AIR^B
+Falling Monarch						_AIR^C
+Iron Authority						_F^Y
+Judgment						_F^Z
+King's Advance						_F^B

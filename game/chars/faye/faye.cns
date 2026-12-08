@@ -4945,6 +4945,126 @@ trigger1 = AnimTime = 0
 value = 0
 ctrl = 1
 
+[Statedef 805]
+type = S
+movetype = A
+physics = S
+juggle = 0
+velset = 0,0
+ctrl = 0
+anim = 805
+sprpriority = 2
+
+[State 805, Grab]
+type = HitDef
+trigger1 = Time = 0
+attr = S, NT
+hitflag = M-
+priority = 1, Miss
+sparkno = -1
+p1sprpriority = 1
+p1facing = 1
+p2facing = 1
+p1stateno = 815
+p2stateno = 820
+guard.dist = 0
+fall = 1
+
+[State 805, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+; Back throw: Ghost Reversal (4+LP+LK). She catches the wrist, pulls them past her as she turns and sweeps their
+; legs: they drop behind her and the sides switch. Ticks follow sprites/faye_moves.py 'bthrow'.
+[Statedef 815]
+type = S
+movetype = A
+physics = N
+anim = 815
+velset = 0,0
+sprpriority = 2
+poweradd = 30
+
+[State 815, Hold]
+type = TargetBind
+trigger1 = Time < 10
+pos = 30, 0
+
+[State 815, Pulled past]
+type = TargetBind
+trigger1 = Time >= 10 && Time < 14
+pos = 10, -2
+
+[State 815, Behind her]
+type = TargetBind
+trigger1 = Time >= 14 && Time <= 20
+pos = -24, -3
+
+[State 815, Teched]
+type = ChangeState
+trigger1 = Time < 10
+trigger1 = NumTarget = 0
+trigger2 = Time < 10
+trigger2 = NumTarget > 0
+trigger2 = Target, MoveType != H
+value = 830
+
+[State 815, Face]
+type = TargetFacing
+trigger1 = Time = 20
+value = 1
+
+[State 815, Damage]
+type = TargetLifeAdd
+trigger1 = Time = 20
+value = -120
+
+[State 815, Swept]
+type = TargetState
+trigger1 = Time = 20
+value = 827
+
+[State 815, Sweep sound]
+type = PlaySnd
+trigger1 = Time = 20
+value = F5, 2
+
+[State 815, Shake]
+type = EnvShake
+trigger1 = Time = 24
+time = 8
+
+[State 815, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+; Legs swept from under them behind Faye (custom state, runs on the opponent)
+[Statedef 827]
+type = A
+movetype = H
+physics = N
+velset = -1.6,-3.2
+
+[State 827, Anim]
+type = ChangeAnim
+trigger1 = Time = 0
+value = ifelse(SelfAnimExist(5030), 5030, 5000)
+
+[State 827, Gravity]
+type = VelAdd
+trigger1 = 1
+y = .5
+
+[State 827, Hit ground]
+type = SelfState
+trigger1 = Vel Y > 0
+trigger1 = Pos Y >= 0
+value = 5100
+
 [Statedef 810]
 type = S
 movetype = A
