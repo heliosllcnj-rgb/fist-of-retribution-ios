@@ -9937,6 +9937,81 @@ trigger1 = AnimTime = 0
 value = 0
 ctrl = 1
 
+; Air throw, Predator's Fall: catches an airborne opponent and drives them into the floor.
+[Statedef 7720]
+type = A
+movetype = A
+physics = A
+anim = 7720
+ctrl = 0
+sprpriority = 2
+juggle = 4
+
+[State 7720, Catch]
+type = HitDef
+trigger1 = Time = 0
+attr = A, NT
+hitflag = A-
+priority = 1, Miss
+sparkno = -1
+p1sprpriority = 1
+p1facing = 1
+p2facing = 1
+p1stateno = 7725
+p2stateno = 820
+guard.dist = 0
+fall = 1
+
+[Statedef 7725]
+type = A
+movetype = A
+physics = N
+anim = 7725
+ctrl = 0
+velset = 0,0
+sprpriority = 2
+juggle = 4
+poweradd = 40
+
+[State 7725, Hold them]
+type = TargetBind
+trigger1 = 1
+time = 1
+pos = 38, 14
+
+[State 7725, Hang]
+type = VelSet
+trigger1 = Time < 8
+x = 0
+y = 0
+
+[State 7725, Dive]
+type = VelSet
+trigger1 = Time >= 8
+x = 1.5
+y = 9
+
+[State 7725, Damage]
+type = TargetLifeAdd
+trigger1 = Time >= 8 && Pos Y >= 0
+value = -125
+
+[State 7725, Shake]
+type = EnvShake
+trigger1 = Time >= 8 && Pos Y >= 0
+time = 12
+ampl = 5
+
+[State 7725, Let go]
+type = TargetState
+trigger1 = Time >= 8 && Pos Y >= 0
+value = 821
+
+[State 7725, Land]
+type = ChangeState
+trigger1 = Time >= 8 && Pos Y >= 0
+value = 7110
+
 ; SA I Shattered Symphony: the kickboxing string, then it comes apart: wing sweep, launching uppercut, hammer slam. Six hits.
 [Statedef 7820]
 type = S
@@ -9971,8 +10046,8 @@ time = 1
 
 [State 7820, Steps]
 type = VelSet
-trigger1 = Time < 6 || Time = [16, 23] || Time = [32, 39] || Time = [54, 64] || Time = [78, 82] || Time = [98, 110]
-x = 3.6
+trigger1 = Time < 6 || Time = [16, 23] || Time = [32, 39] || Time = [52, 65] || Time = [76, 80] || Time = [96, 111]
+x = 5
 
 [State 7820, Wing]
 type = ChangeAnim
@@ -10063,7 +10138,7 @@ ground.slidetime = 10
 ground.hittime = 44
 guard.slidetime = 10
 guard.hittime = 38
-ground.velocity = -2
+ground.velocity = -1
 guard.velocity = -6
 air.velocity = -4, -5
 fall = 0
@@ -10090,9 +10165,9 @@ ground.slidetime = 10
 ground.hittime = 44
 guard.slidetime = 10
 guard.hittime = 38
-ground.velocity = -2.5
+ground.velocity = -1
 guard.velocity = -6
-air.velocity = -2, -3
+air.velocity = -1, -3
 fall = 0
 fall.recover = 0
 dizzypoints = 104
@@ -10117,9 +10192,9 @@ ground.slidetime = 10
 ground.hittime = 40
 guard.slidetime = 10
 guard.hittime = 34
-ground.velocity = -1, -7.5
+ground.velocity = -.5, -7
 guard.velocity = -6
-air.velocity = -1, -7.5
+air.velocity = -.5, -7
 fall = 1
 fall.recover = 0
 dizzypoints = 112

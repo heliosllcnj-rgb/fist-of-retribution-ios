@@ -463,6 +463,19 @@ trigger1 = ctrl
 trigger2 = movecontact
 trigger2 = stateno = 200 || stateno = 210 || stateno = 230 || stateno = 400 || stateno = 410 || stateno = 430 || stateno = 440
 
+[State -1, CPU air throw]
+type = ChangeState
+value = 7720
+triggerall = AILevel > 0 && RoundState = 2
+triggerall = statetype = A && ctrl && P2StateType = A && P2MoveType != H
+trigger1 = P2BodyDist X = [0, 45] && P2Dist Y = [-45, 45] && Random < 250
+
+[State -1, Air throw]
+type = ChangeState
+value = 7720
+triggerall = command = "throw"
+trigger1 = statetype = A && ctrl
+
 [State -1, SA II Voice of the Abyss]
 type = ChangeState
 value = 7800
