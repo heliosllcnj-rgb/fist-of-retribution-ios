@@ -1,0 +1,12 @@
+{
+  "name": "for-online",
+  "private": true,
+  "description": "Fist of Retribution: Project Zero - online service (rooms, ranked queue, leaderboard)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}
