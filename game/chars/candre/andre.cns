@@ -10044,10 +10044,29 @@ trigger1 = Time < 9
 value = SCA
 time = 1
 
-[State 7820, Steps]
+[State 7820, Step in]
 type = VelSet
-trigger1 = Time < 6 || Time = [16, 23] || Time = [32, 39] || Time = [52, 65] || Time = [76, 80] || Time = [96, 111]
-x = 5
+trigger1 = Time < 6
+x = 3.6
+
+[State 7820, Reset]
+type = MapSet
+trigger1 = Time = 0
+map = "sym"
+value = 0
+
+[State 7820, Caught]
+type = MapSet
+trigger1 = MoveHit
+map = "sym"
+value = 1
+
+; once the first kick lands they are held in front of him for the whole string (lifted by the uppercut), so every hit connects
+[State 7820, Hold them]
+type = TargetBind
+trigger1 = Map(sym) = 1 && NumTarget > 0 && Time < 112
+time = 1
+pos = ifelse(Time = [76, 97], 28, 40), ifelse(Time > 81, -ifelse(Time < 96, (Time - 81) * 4, 60), 0)
 
 [State 7820, Wing]
 type = ChangeAnim

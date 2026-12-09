@@ -11,6 +11,11 @@ local function charDef(ref)
 	return nil
 end
 
+local function eff(side, ref)
+	if forcandre_ref ~= nil and side ~= nil then return forcandre_ref(side, ref) end
+	return ref
+end
+
 function S.arts(ref)
 	local d = U.charData(charDef(ref), 'supers.lua')
 	return d and d.arts or nil
@@ -20,13 +25,14 @@ end
 function S.wanted(side, ref, demo)
 	if main.forTrials then return false end   -- Combo Trials: each trial sets its own Super Art
 	if demo or main.cpuSide[side] then return false end
-	return S.arts(ref) ~= nil
+	return S.arts(eff(side, ref)) ~= nil
 end
 
 -- one frame of the menu (in the palette step's place); returns the next selectState: 1 stay, 3 confirmed, 0 back
 function S.menu(side, cmd, player, member)
 	local st = start.p[side].t_selTemp[member]
-	local arts = S.arts(st.ref)
+	local ref = eff(side, st.ref)
+	local arts = S.arts(ref)
 	if arts == nil then return 3 end
 	st.saCur = st.saCur or 1
 	start.p[side].inPalMenu = true
@@ -42,7 +48,7 @@ function S.menu(side, cmd, player, member)
 		if commandGetState(cmd, '/x') and commandGetState(cmd, '/b') and commandGetState(cmd, '/z') then
 			st.pal = 7
 		end
-		S.draw(side, arts, st.saCur, st.ref)
+		S.draw(side, arts, st.saCur, ref)
 		return 1
 	end
 	-- confirm with any attack button. Each button is checked on its own: reading a press uses it up.
@@ -67,7 +73,7 @@ function S.menu(side, cmd, player, member)
 		st.saCur = (st.saCur - 2) % #arts + 1
 		sndPlay(motif.Snd, snd.value.snd[1], snd.value.snd[2])
 	end
-	S.draw(side, arts, st.saCur, st.ref)
+	S.draw(side, arts, st.saCur, ref)
 	return 1
 end
 

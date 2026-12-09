@@ -74,9 +74,29 @@ hook.add("start.f_selectScreen", "forcandre_secret", function()
 	end
 end)
 
+-- while the secret pick is under way, other modules (the Super Art select) see corrupted André instead of André
+function forcandre_ref(side, ref)
+	if armed[side] and choice[side] ~= nil and onAndre(ref) then
+		return start.f_getCharRef(choice[side]) or ref
+	end
+	return ref
+end
+
 hook.add("start.f_selectMenu.selected", "forcandre_secret", function(side, member, sel, p, player)
 	if sel == nil or not armed[side] or choice[side] == nil or not onAndre(sel.ref) then return end
-	sel.ref = start.f_getCharRef(choice[side])
+	local ref = start.f_getCharRef(choice[side])
+	sel.ref = ref
 	sel.pal = 1
+	-- the select screen built André's portraits and name for this slot: rebuild them so the VS and win screens show him
+	local t = p ~= nil and p.t_selTemp ~= nil and p.t_selTemp[member] or nil
+	if t ~= nil then
+		t.ref = ref
+		local pn = 2 * (member - 1) + side
+		local pCfg = motif.select_info['p' .. pn] or motif.select_info['p' .. side]
+		pcall(function()
+			t.face_data = start.f_animGet(ref, side, member, pCfg.face, nil, true, nil)
+			t.face2_data = start.f_animGet(ref, side, member, pCfg.face2, nil, true, nil)
+		end)
+	end
 	armed[side], choice[side] = false, nil
 end)

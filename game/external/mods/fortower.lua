@@ -28,6 +28,10 @@ local function tower()
 	local cx, base = 760, 690
 	local function fy(i) return base - i * step end                 -- top edge of floor i
 	local total = HOLD + CLIMB + STAY
+	if os.getenv('FOR_DEBUG') then       -- test aid: which floor the run is on
+		local f = io.open('/tmp/fortower.log', 'a')
+		if f then f:write(string.format('tower %d/%d vs %s\n', cur, n, key(roster[cur][1]))); f:close() end
+	end
 	local released = false
 	for frame = 1, total do
 		clearColor(0, 0, 0)
@@ -65,7 +69,7 @@ local function tower()
 		-- any button skips, but only a fresh press: the press that confirmed the last screen must be let go first
 		local down = getInput(-1, motif.vs_screen.skip.key)
 		if not down then released = true end
-		if released and frame > 30 and down then
+		if released and frame > 30 and down and not os.getenv('FOR_AUTOPLAY') then
 			clearColor(0, 0, 0)
 			break
 		end
